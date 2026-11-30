@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Europa · Dezembro 2026 — Guia Definitivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16202f; --ink2:#3b4658; --muted:#6b7586; --line:#e6e0d4;
+  --paper:#f8f5ee; --card:#ffffff; --gold:#a8792f; --gold-soft:#f3e9d6;
+  --red:#8f2a2a; --green:#2f5d4a; --accent:#1f3a5f;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{background:linear-gradient(135deg,#121b2a 0%,#1f3a5f 60%,#2b2f4a 100%);color:#fff;padding:36px 0 26px;position:relative;overflow:hidden}
+header.top:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(214,175,96,.25),transparent 45%),radial-gradient(circle at 10% 90%,rgba(143,42,42,.25),transparent 40%);pointer-events:none}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:11.5px;color:#e5c88f;font-weight:600}
+h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(30px,5vw,48px);line-height:1.05;margin:8px 0 6px}
+.sub{color:#d6dbe5;max-width:680px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px 14px}
+.stat b{font-family:Fraunces,serif;font-size:20px;display:block;line-height:1.1}
+.stat span{font-size:12px;color:#cfd6e2}
+
+nav.route{position:sticky;top:0;z-index:20;background:rgba(248,245,238,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.route-inner{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;max-width:1120px;margin:0 auto;scrollbar-width:none}
+.route-inner::-webkit-scrollbar{display:none}
+.rbtn{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px 7px 10px;cursor:pointer;display:flex;align-items:center;gap:8px;font:inherit;color:var(--ink);transition:.15s}
+.rbtn .fl{font-size:16px}
+.rbtn small{color:var(--muted);font-size:11.5px}
+.rbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rbtn.on small{color:#c9d1de}
+.rbtn:hover{border-color:var(--gold)}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);margin:18px 0 0}
+.legend .pill{font-weight:700;color:var(--gold)}
+
+/* overview */
+.ov{padding:26px 0 10px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:.15s;position:relative;overflow:hidden}
+.tcard:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(22,32,47,.08)}
+.tcard .bar{position:absolute;left:0;top:0;bottom:0;width:4px}
+.tcard h3{font-family:Fraunces,serif;margin:2px 0 2px;font-size:20px}
+.tcard .d{font-size:12.5px;color:var(--muted)}
+.tcard .tr{font-size:12px;margin-top:8px;color:var(--ink2)}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--gold-soft);color:#7a561d;margin:2px 4px 0 0}
+.tag.red{background:#f6e3e1;color:var(--red)}
+.tag.green{background:#e2efe8;color:var(--green)}
+.tag.blue{background:#e3eaf4;color:var(--accent)}
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:16px}
+.panel h2{font-family:Fraunces,serif;font-size:22px;margin:0 0 4px}
+.panel p.hint{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:6px 18px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.chk input{margin-top:3px;accent-color:var(--green);width:16px;height:16px}
+.chk .t{font-weight:600;font-size:14px}
+.chk .s{font-size:12.5px;color:var(--muted)}
+.chk.done .t{text-decoration:line-through;color:var(--muted)}
+
+/* city */
+.city{display:none;padding-bottom:60px}
+.city.on{display:block}
+.hero{border-radius:22px;margin-top:22px;padding:26px 26px 22px;color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero h2{font-family:Fraunces,serif;font-size:clamp(32px,5vw,46px);margin:2px 0 4px;line-height:1}
+.hero .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;position:relative;z-index:1}
+.hero .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:5px 11px;border-radius:999px;font-size:12.5px}
+.hero .lead{max-width:760px;color:rgba(255,255,255,.9);margin-top:10px;position:relative;z-index:1}
+
+.subtabs{display:flex;gap:6px;margin:18px 0 6px;flex-wrap:wrap}
+.st{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--ink2)}
+.st.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pane{display:none}
+.pane.on{display:block}
+
+.alerts{display:grid;gap:8px;margin:14px 0 4px}
+.alert{background:#fff8ec;border:1px solid #efd9b2;border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:13.5px}
+.alert.red{background:#fbf0ef;border-color:#eccac6;border-left-color:var(--red)}
+.alert.green{background:#eef6f1;border-color:#cfe3d7;border-left-color:var(--green)}
+.alert b{font-weight:700}
+
+/* days */
+.days{display:grid;gap:12px;margin-top:12px}
+.day{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.dayh{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);background:#fcfaf5}
+.date{text-align:center;min-width:52px}
+.date .n{font-family:Fraunces,serif;font-size:26px;font-weight:700;line-height:1}
+.date .w{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.dayh h4{margin:0;font-family:Fraunces,serif;font-size:19px;font-weight:600}
+.dayh .note{font-size:12.5px;color:var(--muted)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.slot{padding:12px 18px;border-right:1px solid var(--line)}
+.slot:last-child{border-right:0}
+.slot .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--gold);margin-bottom:4px}
+.slot p{margin:0;font-size:14px;color:var(--ink2)}
+
+/* filters & cards */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+.fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink2)}
+.fbtn.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card h5{font-family:Fraunces,serif;font-size:19px;margin:0;padding-right:36px;line-height:1.2}
+.card .type{font-size:13px;color:var(--ink2);font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.price{font-weight:700;letter-spacing:.06em;color:var(--gold);font-size:14px}
+.price .off{color:#ddd3c0}
+.hours{font-size:12.5px;color:var(--ink2);background:#f6f3ec;border-radius:8px;padding:6px 9px}
+.why{font-size:13.5px;color:var(--ink2);margin:0}
+.order{font-size:13px;margin:0}
+.order b{color:var(--red)}
+.links{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.lk{font-size:12.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--ink2)}
+.lk:hover{border-color:var(--gold);color:var(--gold)}
+.fav{position:absolute;top:12px;right:12px;border:0;background:transparent;font-size:20px;cursor:pointer;line-height:1;color:#c9bfae}
+.fav.on{color:var(--red)}
+.empty{color:var(--muted);padding:20px;text-align:center}
+
+.vis{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:12px}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:15px 18px;display:flex;flex-direction:column;gap:6px}
+.vcard h5{font-family:Fraunces,serif;font-size:18px;margin:0}
+.vcard p{margin:0;font-size:13.5px;color:var(--ink2)}
+.prio{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.prio.p1{color:var(--red)} .prio.p2{color:var(--gold)} .prio.p3{color:var(--muted)}
+
+.xmas-note{margin:14px 0 4px;background:linear-gradient(135deg,#2f5d4a,#1f4436);color:#fff;border-radius:14px;padding:14px 18px;font-size:14px}
+.mk-list{display:grid;gap:12px;margin-top:12px}
+.mk{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.mk-num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:Fraunces,serif;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mk-body{flex:1;min-width:0}
+.mk h5{font-family:Fraunces,serif;font-size:19px;margin:2px 0 8px}
+.mk-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink2)}
+.mk-fit{margin:10px 0;background:#eef6f1;border-radius:8px;padding:7px 10px;font-size:13px;color:var(--green)}
+.mk-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mk-cols .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--gold);margin-bottom:3px}
+.mk-cols p{margin:0;font-size:13.5px;color:var(--ink2)}
+.must-h{font-family:Fraunces,serif;font-size:20px;margin:22px 0 0}
+.vcard.must{border-left:4px solid var(--gold)}
+.vcard.must.beber{border-left-color:var(--red)}
+.vcard.must.fazer{border-left-color:var(--accent)}
+.vcard.must.curiosidade{border-left-color:var(--green)}
+@media (max-width:640px){.mk-cols{grid-template-columns:1fr}.mk{padding:14px}}
+footer{padding:30px 0 50px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);margin-top:20px}
+@media (max-width:640px){
+  .slot{border-right:0;border-bottom:1px solid var(--line)}
+  .slot:last-child{border-bottom:0}
+  .grid,.vis{grid-template-columns:1fr}
+  .hero{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+<noscript><div style="background:#8f2a2a;color:#fff;padding:16px 20px;font:600 15px system-ui;text-align:center">Este guia é interativo. Toque em compartilhar (⋯) e escolha <u>Abrir no Safari</u> ou <u>Abrir no Chrome</u>.</div></noscript>
+
+<header class="top">
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="eyebrow">Guia definitivo · 30/11 → 22/12/2026</div>
+    <h1>Europa de Natal</h1>
+    <div class="sub">8 cidades, 6 países, 22 noites. Roteiro por dia, onde comer como os locais, onde terminar a noite e o que ver em cada parada, ajustado para dezembro: mercados de Natal, dias curtos e o que fecha no inverno.</div>
+    <div class="stats">
+      <div class="stat"><b id="countdown">—</b><span>para o embarque</span></div>
+      <div class="stat"><b>22</b><span>noites</span></div>
+      <div class="stat"><b>8</b><span>cidades</span></div>
+      <div class="stat"><b>59</b><span>restaurantes</span></div><div class="stat"><b>33</b><span>paradas de Natal</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="route"><div class="route-inner" id="routeNav"></div></nav>
+
+<main class="wrap">
+  <section id="overview" class="ov city on"></section>
+  <div id="cities"></div>
+</main>
+
+<footer class="wrap">
+  Restaurantes escolhidos por tradição e frequência de locais, não por viralização. Os horários são a referência habitual de cada casa: <b>em dezembro mudam muito</b> (folgas, eventos de fim de ano). Confirme no TheFork ou no Google Maps e reserve o jantar com antecedência. Seus ♥ e itens marcados ficam salvos neste navegador.
+</footer>
+
+<script>
+const PRICE = {1:"até €25",2:"€25–45",3:"€45–75",4:"€75–120",5:"€120+"};
+
+const CITIES = [
+{
+ id:"paris", name:"Paris", country:"França", flag:"🇫🇷", color:"linear-gradient(135deg,#1f2f4d,#3d5a80)", bar:"#3d5a80",
+ dates:"30/11 → 03/12", nights:3, weather:"3–8 °C", sunset:"~16h55",
+ transport:"Saída: Eurostar para Londres (Gare du Nord, chegue 1h antes)",
+ lead:"Paris no início de dezembro: iluminação de Natal na Champs-Élysées e na Galeries Lafayette, dias curtos e bistrôs cheios. O Louvre fecha às terças, então a Disney fica melhor na terça (01/12).",
+ alerts:[
+  {c:"red",t:"<b>Louvre fecha às terças</b>. Na segunda (30/11) costuma haver fila longa; prefira quarta (02/12) às 9h com horário reservado. Desde 2026, visitante de fora da UE paga €32."},
+  {c:"",t:"<b>Disney sugerida para terça, 01/12</b>: é o dia que o Louvre fecha e os bistrôs Paul Bert e L'Ami Jean só abrem de terça a sábado. Se a data já está marcada, troque os dias abaixo."},
+  {c:"green",t:"<b>Notre-Dame</b> está aberta e a entrada é gratuita. Reserve um horário no site oficial para evitar fila."},
+  {c:"red",t:"<b>Para comer bem em Paris:</b> muitos dos melhores bistrôs fecham domingo e segunda (Paul Bert, L'Ami Jean, Erso, La Poule au Pot). Na segunda, use Parcelles, Benoit, Comptoir du Relais, Le Bon Georges ou La Grille Montorgueil. <b>Fuja</b> de restaurante com cardápio com fotos na porta, de garçom chamando na calçada e dos arredores da Champs-Élysées, da Torre Eiffel e de Montmartre."}
+ ],
+ days:[
+  {d:"30",w:"Seg",t:"Chegada · Île de la Cité & Marais",n:"Dia leve para se acostumar com o fuso",m:"Check-in. Croissant da Boulangerie du Sentier (melhor do Grande Paris 2026) ou café no balcão da La Grille Montorgueil.",a:"Almoço no Le Comptoir du Relais (Odéon, sem reserva) → Notre-Dame (horário reservado) → mercado de Natal de Notre-Dame (Square René Viviani) → Sainte-Chapelle (os vitrais ficam melhores antes das 15h) → Marais e Place des Vosges.",e:"Jantar no Parcelles (Marais, abre segunda, reserve) ou no Benoit (estrelado, aberto todo dia). Depois, drink no Kong com vista do Pont Neuf."},
+  {d:"01",w:"Ter",t:"Disneyland Paris",n:"RER A até Marne-la-Vallée, ~40 min",m:"Saia cedo para chegar na abertura. Vá primeiro às atrações mais disputadas.",a:"Parque ambientado para o Natal (Disney Enchanted Christmas).",e:"Fique para o show de luzes no castelo e volte direto. Jantar leve perto do hotel."},
+  {d:"02",w:"Qua",t:"Louvre · Tuileries · Champs-Élysées · Eiffel",n:"O dia mais cheio em Paris",m:"Louvre às 9h, com no máximo 2h30 focadas (Denon: Mona Lisa, Vitória de Samotrácia; Sully: Egito).",a:"Almoço na La Poule au Pot (a 10 min do Louvre) ou, se conseguirem reserva, no Café des Ministères → mercado de Natal das Tuileries (roda-gigante e vin chaud) → Galeries Lafayette (árvore de Natal e terraço gratuito) → Arc de Triomphe ao pôr do sol (~16h55).",e:"Torre Eiffel iluminada (cintila na hora cheia). Jantar no Chez L'Ami Jean (ao lado da torre) ou no Bistrot Paul Bert. Drink no Les Ombres, com a torre na janela."},
+  {d:"03",w:"Qui",t:"Montmartre & partida para Londres",n:"Ajuste ao horário do Eurostar",m:"Sacré-Cœur cedo, sem fila, e Place du Tertre.",a:"Almoço no Le Bon Georges (9e, no caminho entre Montmartre e a Gare du Nord) → passeio pelo mercado de Natal Alsaciano da Gare de l'Est, a 5 min a pé da Gare du Nord → Eurostar.",e:"—"}
+ ],
+ food:[
+  {n:"Parcelles",t:"Bistronomia · Marais",p:3,m:["almoço","jantar"],h:"Seg–Sex · 12h–13h45 / 19h–22h · Sáb só almoço",a:"13 rue Chapon, 3e · Arts et Métiers",w:"Favorito dos inspetores do Michelin, Gault&Millau 13,5/20. Clássicos franceses feitos com precisão e uma carta de vinhos excepcional. Clientela local; reserve por telefone (+33 1 43 37 91 64).",o:"Terrine/pâté en croûte, carpaccio de cabeça de vitela com molho gribiche, o peixe do dia e a torta de chocolate com noz-pecã."},
+  {n:"Café des Ministères",t:"Bistrô clássico · cozinha do Sudoeste",p:4,m:["almoço","jantar"],h:"Seg só jantar (19h30–21h30) · Ter–Sex almoço e jantar · fecha Sáb–Dom",a:"83 rue de l'Université, 7e · Invalides",w:"O bistrô mais disputado de Paris hoje: há relatos de 2 meses de espera. Molhos ricos e cozinha francesa de verdade. Ligue mesmo assim pedindo lista de espera ou cancelamento.",o:"Vol-au-vent de molejas e ave com jus trufado (~€47) e o chou farci campeão da França (~€29)."},
+  {n:"Le Bistrot Paul Bert",t:"Bistrô francês clássico",p:3,m:["almoço","jantar"],h:"Ter–Sáb · 12h–14h / 19h30–23h · fecha Dom–Seg",a:"18 rue Paul Bert, 11e · Faidherbe-Chaligny",w:"O bistrô que os parisienses citam como a referência: quadro-negro, toalha xadrez, salão barulhento. Reserva só por telefone, de preferência com 1–2 semanas.",o:"Filé ao poivre com frites (o prato da casa), tutano assado, île flottante ou soufflé de Grand Marnier."},
+  {n:"Le Bon Georges",t:"Bistrô burguês · carnes maturadas",p:4,m:["almoço","jantar"],h:"Diário · 12h–14h30 / 19h–22h30",a:"45 rue Saint-Georges, 9e · Saint-Georges",w:"Abre todos os dias e tem uma das melhores cartas de vinho de Paris (Wine Spectator Grand Award 2025). Gault&Millau: repertório de alta tradição bistrotière, a preços de restaurante gastronômico.",o:"Carne maturada para dividir (cobrada por 100 g), steak tartare, pâté en croûte de ave com morilles."},
+  {n:"La Poule au Pot",t:"Cozinha burguesa · Jean-François Piège",p:4,m:["almoço","jantar"],h:"Ter–Sáb · 12h–14h / 19h–23h",a:"9 rue Vauvilliers, 1er · Les Halles, a 10 min do Louvre",w:"Bistrô de 1935 reaberto por um chef duas estrelas: salão de época e os grandes clássicos franceses feitos à perfeição. Ideal para o almoço do dia do Louvre.",o:"A poule au pot (galinha cozida no caldo), gratinado de cebola, profiteroles."},
+  {n:"Chez L'Ami Jean",t:"Bistrô basco-francês",p:4,m:["almoço","jantar"],h:"Ter–Sáb · 12h–14h / 19h–23h",a:"27 rue Malar, 7e · perto da Torre Eiffel",w:"Cozinha generosa de Stéphane Jégo, salão apertado e animado. É onde os parisienses levam quem gosta de comer.",o:"Menu do chef e o riz au lait, servido numa tigela enorme para a mesa."},
+  {n:"Benoit",t:"Bistrô estrelado desde 1912",p:5,m:["almoço","jantar"],h:"Diário · 12h–14h / 19h30–22h",a:"20 rue Saint-Martin, 4e · Hôtel de Ville",w:"O jantar mais especial de Paris: bistrô de verdade com uma estrela Michelin, aberto todos os dias. Plano B garantido para segunda.",o:"Cassoulet, vol-au-vent, profiteroles com chocolate quente."},
+  {n:"Le Comptoir du Relais",t:"Bistrô · Saint-Germain",p:3,m:["almoço","jantar"],h:"Diário · serviço contínuo 12h–23h · sem reserva",a:"9 carrefour de l'Odéon, 6e · Odéon",w:"De Yves Camdeborde, um dos pais da bistronomia. Não aceita reserva: chegue antes das 12h15 ou depois das 14h. Evite a sopa de cebola, que é o prato mais fraco.",o:"Remoulade de aipo com lagosta, lombo de cordeiro, daube."},
+  {n:"Erso",t:"Bistrô · melhor bistrô de Paris (Lebey 2025)",p:3,m:["almoço","jantar"],h:"Ter–Sáb · fecha Dom–Seg",a:"18 rue Saint-Ambroise, 11e · Saint-Ambroise",w:"Prêmio Lebey 2025 de melhor bistrô de Paris. No almoço é uma pechincha para o nível: fórmula de €23 e menu de €29. À noite, carta em torno de €65.",o:"Vá no almoço e peça o menu do dia."},
+  {n:"La Grille Montorgueil",t:"Bistrô de bairro · aberto sempre",p:2,m:["café","almoço","jantar"],h:"Diário · 8h–2h",a:"50 rue Montorgueil, 2e · Sentier",w:"Troféu dos Bistrôs Pudlo 2024-25. Aberto todos os dias até 2h, na rua de mercado mais parisiense do centro. O coringa para qualquer hora.",o:"Croque-monsieur de brie, tarteletes de escargot, uma taça de vinho no balcão."},
+  {n:"Boulangerie du Sentier",t:"Padaria · melhor croissant do Grande Paris 2026",p:1,m:["café"],h:"Manhã (confirme o dia de folga)",a:"47 rue du Caire, 2e · Sentier",w:"Venceu em maio de 2026 o concurso de melhor croissant de manteiga do Grande Paris. A 5 min da La Grille Montorgueil.",o:"Croissant au beurre e pain au chocolat, para comer ainda morno."}
+ ],
+ night:[
+  {n:"Terrass'' Hotel – Rooftop",t:"Rooftop · Montmartre",h:"Diário · a partir de ~15h30 · aquecido no inverno",w:"Vista aberta de Paris com a Torre Eiffel ao fundo. Um dos poucos terraços que funcionam o ano todo."},
+  {n:"Les Ombres",t:"Restaurante/bar envidraçado",h:"Diário · almoço e jantar",w:"No terraço do Musée du Quai Branly, com a Torre Eiffel colada no vidro. Vá na hora cheia para ver a torre cintilar."},
+  {n:"Kong",t:"Bar/restaurante com cúpula de vidro",h:"Diário · até tarde",w:"No alto de um prédio do Pont Neuf, com vista do Sena. Bom para o drink depois do jantar no Marais."},
+  {n:"Le Perchoir Ménilmontant",t:"Rooftop descolado",h:"Seg–Sáb · 18h–2h (confirme o inverno)",w:"O rooftop dos parisienses, com DJ e clima de bairro. Menos turístico."},
+  {n:"Little Red Door",t:"Bar de coquetéis · Marais",h:"Diário · a partir das 18h",w:"Não tem vista, mas os drinks estão entre os melhores da cidade. Opção para uma noite fria."}
+ ],
+ visit:[
+  {n:"Museu do Louvre",p:1,d:"2h30 focadas. Reserve horário; fecha às terças. Entrada pela Pyramide ou pela Porte des Lions, que tem menos fila."},
+  {n:"Torre Eiffel",p:1,d:"Topo com reserva no site oficial. À noite, a torre cintila nos primeiros 5 min de cada hora."},
+  {n:"Notre-Dame & Sainte-Chapelle",p:1,d:"Notre-Dame é gratuita (reserve horário). A Sainte-Chapelle exige ingresso; reserve para antes das 15h por causa da luz."},
+  {n:"Champs-Élysées & Arc de Triomphe",p:1,d:"Iluminação de Natal na avenida. Suba no Arco ao pôr do sol: a vista das 12 avenidas é a melhor de Paris."},
+  {n:"Galeries Lafayette Haussmann",p:2,d:"Árvore de Natal gigante sob a cúpula e terraço gratuito com vista da Ópera."},
+  {n:"Montmartre & Sacré-Cœur",p:2,d:"Vá cedo. Rue de l'Abreuvoir, Le Consulat e o Mur des Je t'aime."},
+  {n:"Musée d'Orsay",p:2,d:"Impressionistas e o relógio panorâmico. Fecha às segundas; daria para encaixar na quarta, no lugar de parte do Louvre."},
+  {n:"Marais & Place des Vosges",p:3,d:"Caminhada sem pressa, lojas, falafel na Rue des Rosiers e as galerias."}
+ ]
+},
+{
+ id:"londres", name:"Londres", country:"Reino Unido", flag:"🇬🇧", color:"linear-gradient(135deg,#2a1e2e,#7a2e3a)", bar:"#7a2e3a",
+ dates:"03/12 → 06/12", nights:3, weather:"4–9 °C", sunset:"~15h50",
+ transport:"Chegada em St Pancras · Saída: Eurostar para Bruxelas no domingo",
+ lead:"Escurece antes das 16h: os passeios a céu aberto ficam pela manhã e as tardes, para museus e iluminação. Borough Market funciona com tudo aberto de quinta a sábado.",
+ alerts:[
+  {c:"red",t:"<b>Brasileiro precisa de ETA</b>, a autorização eletrônica do Reino Unido, para entrar no país. Peça pelo app oficial \"UK ETA\" com dias de antecedência."},
+  {c:"",t:"<b>Sky Garden é gratuito, mas exige reserva</b>. As vagas abrem por semana e esgotam rápido; tente o horário do pôr do sol (~15h30)."},
+  {c:"green",t:"Pague metrô e ônibus por aproximação (cartão ou celular): o teto diário é automático e não precisa de Oyster."}
+ ],
+ days:[
+  {d:"03",w:"Qui",t:"Chegada · Covent Garden & West End",n:"Eurostar chega em St Pancras",m:"Viagem de Paris.",a:"Check-in, Covent Garden (decoração de Natal) e Seven Dials.",e:"Musical no West End (reserve) e jantar no Rules, o restaurante mais antigo de Londres."},
+  {d:"04",w:"Sex",t:"Westminster · Buckingham · British Museum",n:"O roteiro clássico",m:"Big Ben, Abadia de Westminster (por dentro), St James's Park e Buckingham.",a:"Almoço no The Wolseley → British Museum (gratuito: Pedra de Roseta, Partenon, Egito).",e:"Southbank Winter Market (atravesse a Westminster Bridge) → Trafalgar Square → luzes de Regent Street e Carnaby. Jantar no Hawksmoor ou no Quality Chop House."},
+  {d:"05",w:"Sáb",t:"Borough Market · Torre de Londres · City",n:"O dia mais intenso",m:"Borough Market às 9h30 para provar de tudo, antes da multidão.",a:"Tower Bridge a pé → Torre de Londres (Joias da Coroa; chegue cedo à fila delas) → Sky Garden ao pôr do sol.",e:"Jantar no St. JOHN e drink no Madison, de frente para St Paul's. Opção: Hyde Park Winter Wonderland."},
+  {d:"06",w:"Dom",t:"Partida para Bruxelas",n:"Eurostar a partir de St Pancras",m:"Se der tempo: Notting Hill e Portobello Road (a feira grande é no sábado) ou um café da manhã inglês.",a:"Eurostar.",e:"—"}
+ ],
+ food:[
+  {n:"Rules",t:"Britânico clássico · desde 1798",p:4,m:["almoço","jantar"],h:"Diário · ~12h–23h",a:"Covent Garden",w:"O restaurante mais antigo de Londres, com caça e tortas. Em dezembro a decoração de Natal é um espetáculo à parte.",o:"Steak & kidney pudding e caça da estação."},
+  {n:"St. JOHN",t:"Britânico nose-to-tail",p:4,m:["almoço","jantar"],h:"Seg–Sáb almoço e jantar · Dom almoço",a:"Smithfield · Farringdon",w:"Referência mundial da cozinha britânica, sem frescura. Cozinheiros de Londres comem aqui.",o:"Bone marrow com salada de salsinha e madeleines quentes."},
+  {n:"The Quality Chop House",t:"Britânico · chop house",p:3,m:["almoço","jantar"],h:"Seg–Sáb almoço e jantar · Dom almoço",a:"Farringdon",w:"Casa de 1869 com bancos de madeira originais e uma carta de vinhos excelente.",o:"Batatas confitadas e chops de carne."},
+  {n:"Hawksmoor",t:"Steakhouse britânica",p:4,m:["almoço","jantar"],h:"Diário · almoço e jantar",a:"Várias unidades (Seven Dials, Guildhall)",w:"Para os londrinos, a melhor carne da cidade, de gado britânico maturado.",o:"Bone-in sirloin e sticky toffee pudding."},
+  {n:"The Golden Hind",t:"Fish & chips",p:1,m:["almoço","jantar"],h:"Seg–Sáb · almoço e jantar (confirme)",a:"Marylebone",w:"Fish & chips de bairro desde 1914, sem fila de turista.",o:"Haddock empanado, mushy peas e chips."},
+  {n:"Tayyabs",t:"Paquistanês/punjabi",p:1,m:["almoço","jantar"],h:"Diário · 12h–23h30",a:"Whitechapel",w:"Instituição do East End: barulhento, barato e fiel ao tempero. É possível levar o próprio vinho.",o:"Lamb chops na brasa e dry meat."},
+  {n:"The Wolseley",t:"Grand café europeu",p:3,m:["almoço","jantar"],h:"Diário · ~7h–23h",a:"Piccadilly",w:"Salão art déco imponente. Ótimo para o café da manhã inglês ou para um almoço no meio do roteiro.",o:"Full English breakfast ou schnitzel."},
+  {n:"M. Manze",t:"Pie & mash tradicional",p:1,m:["almoço"],h:"Ter–Sáb · ~11h–14h30 (confirme)",a:"Tower Bridge Road",w:"Comida operária londrina desde 1902, com azulejos originais. Experiência 100% local.",o:"Pie, mash e liquor (molho verde de salsinha)."}
+ ],
+ night:[
+  {n:"Sky Garden",t:"Jardim suspenso · gratuito",h:"Diário · reserva obrigatória",w:"Jardim interno no 35º andar com bares e vista de 360°. Funciona no inverno porque é fechado."},
+  {n:"Aqua Shard",t:"Bar no 31º andar do Shard",h:"Diário · até tarde",w:"Vista noturna da Tower Bridge e do Tâmisa. Reserve uma mesa na janela."},
+  {n:"Madison",t:"Rooftop · St Paul's",h:"Diário · até tarde (área coberta e aquecida)",w:"A cúpula da catedral de St Paul's iluminada, logo em frente."},
+  {n:"Duck & Waffle",t:"Bar/restaurante · 40º andar",h:"Diário · até tarde",w:"Um dos pontos mais altos da City. Vale para um drink tarde da noite."},
+  {n:"American Bar · The Savoy",t:"Bar de coquetéis histórico",h:"Diário · a partir do meio-dia",w:"O bar de coquetéis mais icônico de Londres. Não tem vista, mas a experiência compensa numa noite fria."}
+ ],
+ visit:[
+  {n:"Westminster & Big Ben",p:1,d:"Parlamento, Abadia (vale entrar) e a vista da Westminster Bridge."},
+  {n:"Torre de Londres",p:1,d:"Joias da Coroa e os Beefeaters. Compre online e vá primeiro às joias."},
+  {n:"British Museum",p:1,d:"Gratuito. Em 2h dá para ver Pedra de Roseta, Mármores do Partenon e as múmias."},
+  {n:"Borough Market",p:1,d:"O melhor mercado gastronômico da cidade. Vá até as 10h no sábado."},
+  {n:"Buckingham & St James's Park",p:2,d:"Troca da guarda em dias alternados; confira o calendário no site."},
+  {n:"Musical no West End",p:2,d:"Les Misérables, O Fantasma da Ópera ou O Rei Leão. Compre antes."},
+  {n:"Iluminação de Natal",p:2,d:"Regent Street, Oxford Street, Carnaby e Covent Garden, entre 17h e 20h."},
+  {n:"Hyde Park Winter Wonderland",p:3,d:"Parque temático de Natal com roda-gigante e quentão. Mais diversão do que gastronomia."}
+ ]
+},
+{
+ id:"bruxelas", name:"Bruxelas", country:"Bélgica", flag:"🇧🇪", color:"linear-gradient(135deg,#3a2a12,#a8792f)", bar:"#a8792f",
+ dates:"06/12 → 08/12", nights:2, weather:"2–7 °C", sunset:"~16h40",
+ transport:"Chegada em Bruxelles-Midi · Saída: trem para Colônia (~1h50)",
+ lead:"Cidade do Winter Wonders, o mercado de Natal que vai da Bourse até Sainte-Catherine, com show de luz na Grand-Place à noite. Cerveja e cozinha belga são o programa principal.",
+ alerts:[
+  {c:"",t:"<b>Segunda (07/12) é dia de museu fechado</b>, incluindo o Magritte. Use o dia para caminhar, comer chocolate no Sablon ou fazer um bate-volta a Bruges."},
+  {c:"green",t:"<b>Bate-volta a Bruges</b>: 1h de trem, saídas a cada 30 min. Dá para ir de manhã e voltar para jantar em Bruxelas."}
+ ],
+ days:[
+  {d:"06",w:"Dom",t:"Chegada · Grand-Place & Winter Wonders",n:"Bruxelas à noite em dezembro é linda",m:"Viagem de Londres.",a:"Grand-Place, Galeries Royales Saint-Hubert, Manneken Pis e frites na mão.",e:"Show de luz na Grand-Place e mercado de Natal de Sainte-Catherine. Jantar no Fin de Siècle e cerveja no À la Mort Subite."},
+  {d:"07",w:"Seg",t:"Sablon · Marolles · Atomium (ou Bruges)",n:"Escolha um dos dois caminhos",m:"Mercado de pulgas da Place du Jeu de Balle (diário, de manhã) e caminhada pelos Marolles.",a:"Mont des Arts, chocolates no Sablon (Pierre Marcolini, Wittamer) → Atomium. Alternativa: Bruges o dia todo.",e:"Jantar no Nüetnigenough ou no In 't Spinnekopke e drink no Secret Rooftop."},
+  {d:"08",w:"Ter",t:"Partida para Colônia",n:"Trem para Colônia",m:"Waffle de Liège na Maison Dandoy e trem.",a:"—",e:"—"}
+ ],
+ food:[
+  {n:"Fin de Siècle",t:"Belga de taverna",p:2,m:["jantar"],h:"Diário · jantar a partir de ~18h",a:"Rue des Chartreux · centro",w:"Sem reserva, sem telefone e só aceita dinheiro. Mesas comunitárias e sempre cheio de bruxelenses. Chegue antes das 19h.",o:"Carbonnade flamande, lapin à la kriek e stoemp."},
+  {n:"Nüetnigenough",t:"Cozinha belga com cerveja",p:2,m:["almoço","jantar"],h:"Diário · almoço e jantar (confirme)",a:"Rue du Lombard",w:"Bistrô pequeno onde a cerveja entra no prato. A seleção de rótulos é excelente.",o:"Carbonnade e uma Westvleteren, se tiver."},
+  {n:"In 't Spinnekopke",t:"Brusseleiro tradicional",p:3,m:["almoço","jantar"],h:"Seg–Sáb · confirme horários",a:"Place du Jardin aux Fleurs",w:"Taverna de 1762, uma das mais antigas da cidade, com cozinha típica de Bruxelas.",o:"Waterzooi e moules (mexilhões)."},
+  {n:"Noordzee / Mer du Nord",t:"Peixaria com balcão em pé",p:2,m:["almoço"],h:"Ter–Dom · ~11h–18h (fecha seg)",a:"Sainte-Catherine",w:"Balcão de rua frequentado por locais de todo tipo. É o melhor almoço rápido de Bruxelas.",o:"Croquetes de camarão cinza, sopa de peixe e taça de vinho branco."},
+  {n:"Maison Antoine",t:"Frites",p:1,m:["almoço","jantar"],h:"Diário · ~11h30–1h",a:"Place Jourdan · Etterbeek",w:"A barraca de frites mais respeitada da cidade. Os bares da praça deixam comer lá dentro com uma cerveja.",o:"Frites com molho andalouse ou samouraï."},
+  {n:"Brasserie Ploegmans",t:"Brasserie de bairro",p:2,m:["almoço","jantar"],h:"Confirme horários",a:"Marolles",w:"Cozinha belga caseira no bairro mais autêntico do centro.",o:"Boulettes sauce tomate e américain préparé."},
+  {n:"La Roue d'Or",t:"Brasserie clássica",p:3,m:["almoço","jantar"],h:"Diário · ~12h–24h",a:"Ao lado da Grand-Place",w:"Brasserie art nouveau de verdade, a 2 min da praça e sem cara de armadilha turística.",o:"Moules-frites e ox-tongue."},
+  {n:"Aux Armes de Bruxelles",t:"Belga tradicional · desde 1921",p:3,m:["almoço","jantar"],h:"Confirme horários",a:"Ilôt Sacré",w:"Fica na rua dos restaurantes turísticos, mas é a exceção histórica: serviço de casaca e cozinha séria.",o:"Waterzooi de frango e croquetes de camarão."}
+ ],
+ night:[
+  {n:"Secret Rooftop by Warwick",t:"Rooftop · centro histórico",h:"Diário · ~17h–23h · área interna no inverno",w:"Vista sobre o Mont des Arts e a Grand-Place. No inverno, vira jardim de inverno coberto."},
+  {n:"Perché (JAM Hotel)",t:"Rooftop com lareira",h:"Diário · 17h–1h",w:"Aberto o ano todo, com área coberta e aquecida e lareira. Fica em Saint-Gilles, bairro dos locais."},
+  {n:"Rooftop 58",t:"Rooftop panorâmico",h:"Terraço coberto aberto o ano todo",w:"No topo do Brucity, com uma das vistas mais amplas da cidade."},
+  {n:"À la Mort Subite",t:"Café histórico de cerveja",h:"Diário · até tarde",w:"Salão de 1928 intacto e cervejas lambic e gueuze. Programa obrigatório."},
+  {n:"Moeder Lambic Fontainas",t:"Bar de cerveja artesanal",h:"Diário · até tarde",w:"Para quem quer explorar cerveja belga a sério, com dezenas de torneiras."}
+ ],
+ visit:[
+  {n:"Grand-Place",p:1,d:"Volte duas vezes: de dia pela arquitetura e à noite pelo show de luz e pela árvore de Natal."},
+  {n:"Winter Wonders",p:1,d:"Mercado de Natal entre a Bourse, Sainte-Catherine e o Marché aux Poissons, com roda-gigante."},
+  {n:"Galeries Royales Saint-Hubert",p:1,d:"Galeria coberta de 1847 com chocolatarias (Neuhaus, Mary)."},
+  {n:"Sablon & Mont des Arts",p:2,d:"Chocolatarias de ponta e a vista mais bonita do centro."},
+  {n:"Atomium",p:2,d:"Ícone de 1958. Suba à esfera do topo; de metrô leva uns 25 min."},
+  {n:"Bruges (bate-volta)",p:2,d:"Canais medievais e mercado de Natal na Markt. 1h de trem."},
+  {n:"Manneken Pis",p:3,d:"É pequeno e rápido de ver. Muitas vezes está fantasiado."}
+ ]
+},
+{
+ id:"colonia", name:"Colônia", country:"Alemanha", flag:"🇩🇪", color:"linear-gradient(135deg,#202a22,#3f6b52)", bar:"#3f6b52",
+ dates:"08/12 → 10/12", nights:2, weather:"1–6 °C", sunset:"~16h30",
+ transport:"Chegada em Köln Hbf, ao lado da Catedral · Saída: trem para Frankfurt (~1h05 de ICE)",
+ lead:"A capital dos mercados de Natal: são 6 grandes, todos a pé. Comer em Colônia é ir às Brauhaus, onde o garçom (Köbes) troca seu copo de Kölsch até você tampar com o porta-copos.",
+ alerts:[
+  {c:"green",t:"<b>Regra do Kölsch</b>: o copo de 200 ml é reposto automaticamente. Para parar, coloque o porta-copos em cima. Os traços no porta-copos são a sua conta."},
+  {c:"",t:"<b>Torre da Catedral</b>: são 533 degraus até 97 m de altura. Vá de manhã. A entrada na nave é gratuita."}
+ ],
+ days:[
+  {d:"08",w:"Ter",t:"Chegada · Catedral & mercados de Natal",n:"A estação fica literalmente ao lado da Catedral",m:"Viagem de Bruxelas.",a:"Catedral de Colônia por dentro → mercado de Natal do Dom (sob a catedral) → Alter Markt e Heumarkt (Heinzels Wintermärchen).",e:"Jantar com Kölsch no Päffgen ou no Früh am Dom e glühwein no Heumarkt."},
+  {d:"09",w:"Qua",t:"Torre da Catedral · Altstadt · Reno",n:"",m:"Subida na torre da Catedral e caminhada pela Altstadt até a margem do Reno.",a:"Ponte Hohenzollern (cadeados) → KölnTriangle (mirante com a melhor vista da Catedral) → mercado de Natal do porto, no Museu do Chocolate.",e:"Jantar no Bei Oma Kleinmann (schnitzel) e drink no Bar Botanik ou no Monkey Bar, com vista da Catedral."},
+  {d:"10",w:"Qui",t:"Partida para Frankfurt",n:"ICE de 1h",m:"Mercado dos Anjos (Neumarkt) se der tempo.",a:"Trem.",e:"—"}
+ ],
+ food:[
+  {n:"Brauhaus Päffgen",t:"Brauhaus tradicional",p:2,m:["almoço","jantar"],h:"Diário · ~10h–24h",a:"Friesenstraße",w:"A Brauhaus favorita dos colonienses, com Kölsch de barril de madeira e clima sem turistas.",o:"Himmel un Ääd (morcela com purê e maçã) e Kölsch."},
+  {n:"Peters Brauhaus",t:"Brauhaus",p:2,m:["almoço","jantar"],h:"Diário · ~11h–24h",a:"Altstadt",w:"Salões de época com vitrais e cozinha renana bem feita.",o:"Halve Hahn (pão de centeio com queijo) e Schweinshaxe."},
+  {n:"Brauhaus zur Malzmühle",t:"Brauhaus",p:2,m:["almoço","jantar"],h:"Diário · ~11h–24h",a:"Heumarkt",w:"Cervejaria familiar desde 1858, frequentada por locais e ao lado do mercado de Natal.",o:"Rheinischer Sauerbraten."},
+  {n:"Früh am Dom",t:"Brauhaus",p:2,m:["almoço","jantar"],h:"Diário · ~8h–24h",a:"Em frente à Catedral",w:"Gigante e cheia, mas é a casa da cerveja Früh e mantém a cozinha tradicional.",o:"Kölsch Früh e Reibekuchen (panqueca de batata)."},
+  {n:"Bei Oma Kleinmann",t:"Schnitzel · taverna",p:2,m:["jantar"],h:"Ter–Dom · jantar (reserve)",a:"Zülpicher Straße",w:"Taverna lendária com mais de 20 tipos de schnitzel. Pequena e sempre lotada de locais.",o:"Jägerschnitzel com Bratkartoffeln."},
+  {n:"Brauhaus Sion",t:"Brauhaus",p:2,m:["almoço","jantar"],h:"Diário · ~10h–24h",a:"Altstadt",w:"Clássica e próxima de tudo. Boa para almoçar entre os mercados.",o:"Bratwurst com chucrute."},
+  {n:"Hanse Stube",t:"Alta cozinha franco-alemã",p:5,m:["almoço","jantar"],h:"Diário · almoço e jantar",a:"Excelsior Hotel Ernst · ao lado da Catedral",w:"O jantar elegante da cidade, num salão histórico com serviço impecável.",o:"Menu de estação e carta de Rieslings."}
+ ],
+ night:[
+  {n:"Bar Botanik",t:"Rooftop envidraçado · 11º andar",h:"Diário · noite",w:"No topo da antiga Wasserturm (torre d'água), com vista de 360°. Funciona no inverno."},
+  {n:"Monkey Bar (25hours The Circle)",t:"Rooftop · 8º andar",h:"Diário · a partir das 17h",w:"Vista direta da Catedral, área interna com lareira e drinks bem feitos."},
+  {n:"KölnTriangle Panorama",t:"Mirante (diurno)",h:"Horário reduzido no inverno · confirme",w:"Plataforma na outra margem do Reno, com a vista mais bonita da Catedral e da ponte."},
+  {n:"Brauhaus Päffgen à noite",t:"Kölsch até tarde",h:"Diário · até 24h",w:"Em Colônia, a noite boa é numa Brauhaus cheia."}
+ ],
+ visit:[
+  {n:"Catedral de Colônia (Kölner Dom)",p:1,d:"Gótico monumental e Patrimônio da UNESCO. Entrada gratuita; a torre é paga."},
+  {n:"Mercados de Natal",p:1,d:"Dom, Alter Markt, Heumarkt (Heinzels), Engelchen (Neumarkt), Porto e Stadtgarten. Cada um tem uma caneca colecionável."},
+  {n:"Ponte Hohenzollern",p:1,d:"Atravesse a pé ao entardecer para ver a Catedral iluminada."},
+  {n:"KölnTriangle",p:2,d:"O melhor mirante para a foto da Catedral."},
+  {n:"Museu do Chocolate",p:2,d:"Com fonte de chocolate e mercado de Natal no porto."},
+  {n:"Museum Ludwig",p:3,d:"Picasso, Warhol e pop art. Fecha às segundas."}
+ ]
+},
+{
+ id:"frankfurt", name:"Frankfurt", country:"Alemanha", flag:"🇩🇪", color:"linear-gradient(135deg,#1b2733,#4a6378)", bar:"#4a6378",
+ dates:"10/12 → 11/12", nights:1, weather:"0–5 °C", sunset:"~16h25",
+ transport:"Saída: trem para Interlaken (~4h, normalmente com conexão em Basel)",
+ lead:"Uma noite só, então o foco é no essencial: mercado de Natal do Römerberg (um dos mais antigos da Alemanha), Main Tower ao pôr do sol e jantar de Apfelwein em Sachsenhausen.",
+ alerts:[
+  {c:"",t:"<b>Apfelwein</b> é o vinho de maçã local, servido no Bembel (jarra azul e cinza). Peça \"Handkäs mit Musik\" para conhecer o petisco mais típico."}
+ ],
+ days:[
+  {d:"10",w:"Qui",t:"Römerberg · Main Tower · Sachsenhausen",n:"Chegada no início da tarde",m:"Viagem de Colônia.",a:"Almoço na Kleinmarkthalle → Römerberg e a nova cidade velha (DomRömer) → Main Tower às ~16h para ver o pôr do sol do 200 m.",e:"Atravesse a ponte Eiserner Steg para Sachsenhausen e jante no Adolf Wagner ou no Fichtekränzi."},
+  {d:"11",w:"Sex",t:"Partida para Interlaken",n:"Trem de ~4h",m:"Café e trem cedo, para chegar a Interlaken com luz do dia.",a:"—",e:"—"}
+ ],
+ food:[
+  {n:"Apfelweinwirtschaft Adolf Wagner",t:"Taverna de Apfelwein",p:2,m:["almoço","jantar"],h:"Diário · ~11h–24h",a:"Sachsenhausen",w:"A taverna mais tradicional da cidade, com mesas comunitárias e frequentadores fiéis.",o:"Schnitzel com Grüne Soße e Apfelwein."},
+  {n:"Zum Gemalten Haus",t:"Taverna de Apfelwein",p:2,m:["almoço","jantar"],h:"Qua–Dom · confirme",a:"Sachsenhausen",w:"Fachada pintada e clima de família desde o início do século XX.",o:"Rippchen (costela defumada) com chucrute."},
+  {n:"Fichtekränzi",t:"Taverna de Apfelwein",p:2,m:["jantar"],h:"Diário · a partir de ~17h",a:"Sachsenhausen",w:"Pequena, aconchegante e preferida pelos locais para o jantar.",o:"Handkäs mit Musik e Frankfurter Würstchen."},
+  {n:"Atschel",t:"Taverna de Apfelwein",p:2,m:["almoço","jantar"],h:"Diário · confirme",a:"Sachsenhausen",w:"Cozinha hessiana caprichada e menos turística que a rua principal.",o:"Grüne Soße com batatas e ovos."},
+  {n:"Kleinmarkthalle",t:"Mercado coberto",p:1,m:["almoço"],h:"Seg–Sáb · ~8h–18h",a:"Centro",w:"Mercado dos locais. Almoço rápido e excelente nas bancas.",o:"Wurst da banca Schreiber e uma taça de vinho no mezanino (Weinterrasse)."},
+  {n:"Main Tower Restaurant & Lounge",t:"Cozinha contemporânea · 53º andar",p:5,m:["jantar"],h:"Ter–Sáb · jantar (confirme)",a:"Main Tower",w:"Jantar com a vista mais alta de Frankfurt. Reserve uma mesa na janela.",o:"Menu degustação."}
+ ],
+ night:[
+  {n:"Main Tower – mirante",t:"Plataforma a 200 m",h:"Diário · fecha mais cedo no inverno (confirme)",w:"A única torre aberta ao público com vista dos arranha-céus. Ao pôr do sol é imbatível."},
+  {n:"Main Tower Lounge",t:"Bar no 53º andar",h:"Noite · confirme",w:"Drink com a skyline iluminada."},
+  {n:"Römerberg Weihnachtsmarkt",t:"Glühwein no mercado de Natal",h:"Diário · até ~21h",w:"O jeito mais local de passar a noite em dezembro."}
+ ],
+ visit:[
+  {n:"Römerberg & mercado de Natal",p:1,d:"Praça histórica com uma das maiores árvores de Natal da Alemanha."},
+  {n:"Main Tower",p:1,d:"Mirante a 200 m de altura. Vá ao pôr do sol."},
+  {n:"Nova Altstadt (DomRömer)",p:2,d:"Quarteirão medieval reconstruído recentemente, entre o Römer e a Catedral."},
+  {n:"Sachsenhausen",p:2,d:"Bairro das tavernas de Apfelwein, do outro lado do rio."},
+  {n:"Eiserner Steg",p:3,d:"Ponte de pedestres com a melhor foto da skyline sobre o rio Main."}
+ ]
+},
+{
+ id:"interlaken", name:"Interlaken", country:"Suíça", flag:"🇨🇭", color:"linear-gradient(135deg,#17324a,#5d8fb8)", bar:"#5d8fb8",
+ dates:"11/12 → 14/12", nights:3, weather:"-3–4 °C · bem mais frio na montanha", sunset:"~16h40",
+ transport:"Chegada em Interlaken Ost · Saída: rumo a Verona (início do trecho de carro)",
+ lead:"O ponto alto visual da viagem. Em dezembro, o roteiro depende do tempo: deixe o Jungfraujoch para o dia mais limpo (veja a webcam de manhã) e tenha um plano B no vale. O mercado de Natal local só abre em 18/12, por isso a parada em Berna no dia da chegada.",
+ alerts:[
+  {c:"red",t:"<b>Harder Kulm está fechado</b>: o funicular funciona só de abril até o fim de novembro. E o Grindelwald-First só abre para a temporada em 19/12, depois que vocês saem."},
+  {c:"green",t:"<b>Männlichen reabre em 12/12</b> (Grindelwald–Männlichen), pela previsão da Jungfraubahnen. Boa alternativa com vista do Eiger, Mönch e Jungfrau."},
+  {c:"",t:"<b>Jungfraujoch</b> fica a 3.454 m, com -10 °C ou menos. Leve roupa térmica e óculos de sol. Vá cedo pelo Eiger Express, a partir do Grindelwald Terminal, e só compre depois de olhar a previsão."},
+  {c:"",t:"<b>Franco suíço (CHF)</b>. A Suíça é o trecho mais caro da viagem: aqui um restaurante \"€€\" já gasta como \"€€€\" em outros lugares."}
+ ],
+ days:[
+  {d:"11",w:"Sex",t:"Parada em Berna · chegada em Interlaken",n:"O trem Frankfurt → Interlaken passa por Berna: desçam e fiquem 3–4h",m:"Trem de Frankfurt; bagagem nos armários da estação de Berna.",a:"Mercados de Natal de Berna: Waisenhausplatz e Münsterplatz (aberto até 20h às sextas), Zytglogge e centro medieval.",e:"Trem de 50 min até Interlaken, árvore iluminada da Höhematte e fondue no Restaurant Laterne."},
+  {d:"12",w:"Sáb",t:"Jungfraujoch – Top of Europe",n:"Só com tempo limpo; se fechar, troque com domingo",m:"Trem até o Grindelwald Terminal → Eiger Express → Jungfraujoch: Sphinx, Palácio de Gelo e Plateau.",a:"Descida por Kleine Scheidegg e Wengen ou de volta por Grindelwald, com parada para caminhar na vila.",e:"Jantar no Gasthof Hirschen (cozinha suíça) em Matten."},
+  {d:"13",w:"Dom",t:"Lauterbrunnen · Mürren · Schilthorn",n:"O vale das 72 cachoeiras",m:"Lauterbrunnen e a cachoeira Staubbach → teleférico para Mürren (vila sem carros).",a:"Schilthorn – Piz Gloria (restaurante giratório, cenário de 007) ou Männlichen, se o tempo estiver melhor por lá.",e:"Fim de tarde em Iseltwald, no Lago Brienz. Jantar no Alpenblick, em Wilderswil."},
+  {d:"14",w:"Seg",t:"Partida para Verona",n:"Dia de estrada e trem",m:"Café no Café Schuh e partida.",a:"—",e:"—"}
+ ],
+ food:[
+  {n:"Restaurant Laterne",t:"Fondue & raclette",p:3,m:["jantar"],h:"Confirme dias · jantar",a:"Interlaken",w:"A casa de fondue preferida dos locais, sem clima de armadilha turística.",o:"Fondue moitié-moitié e raclette."},
+  {n:"Gasthof Hirschen",t:"Cozinha suíça tradicional",p:3,m:["almoço","jantar"],h:"Confirme dias de folga",a:"Matten",w:"Chalé histórico com cozinha da região, ingredientes locais e serviço de família.",o:"Rösti e Zürcher Geschnetzeltes (vitela ao creme)."},
+  {n:"Restaurant Taverne (Hotel Interlaken)",t:"Suíço clássico",p:3,m:["almoço","jantar"],h:"Diário · almoço e jantar",a:"Hotel mais antigo de Interlaken",w:"Ambiente histórico e cozinha suíça correta. Boa para o jantar de chegada.",o:"Fondue ou Älplermagronen."},
+  {n:"Alpenblick",t:"Suíço refinado",p:4,m:["almoço","jantar"],h:"Confirme dias",a:"Wilderswil · 5 min de trem",w:"Chalé com cozinha alpina de alto nível. É o jantar especial da Suíça.",o:"Menu da estação com caça."},
+  {n:"Hüsi Bierhaus",t:"Cervejaria · comfort food",p:2,m:["almoço","jantar"],h:"Diário · até tarde",a:"Interlaken",w:"Despretensioso, com dezenas de cervejas e comida farta.",o:"Burger ou rösti com uma cerveja local (Rugenbräu)."},
+  {n:"Café Schuh",t:"Confeitaria & salão de chá",p:2,m:["almoço"],h:"Diário · dia todo",a:"Höheweg",w:"Confeitaria tradicional com vista para a Jungfrau. Chocolate quente de verdade.",o:"Chocolate quente e pralinés da casa."},
+  {n:"Piz Gloria (Schilthorn)",t:"Restaurante giratório · 2.970 m",p:3,m:["almoço"],h:"Diário · horário do teleférico",a:"Topo do Schilthorn",w:"Almoço com volta de 360° nos Alpes. A comida é correta; o motivo é a experiência.",o:"O \"brunch 007\" ou rösti."}
+ ],
+ night:[
+  {n:"Top o'Met (Hotel Metropole)",t:"Restaurante/bar panorâmico",h:"Confirme horário de inverno",w:"No 18º andar, o ponto mais alto de Interlaken, com vista dos lagos."},
+  {n:"Árvore de Natal da Höhematte + Café Schuh",t:"Programa de fim de tarde",h:"Árvore sempre acesa",w:"O mercado de Interlaken só abre em 18/12. A noite natalina fica com a árvore gigante em frente ao Schuh e um chocolate quente."},
+  {n:"Hüsi Bierhaus",t:"Bar de cerveja",h:"Diário · até tarde",w:"O bar mais animado da cidade."}
+ ],
+ visit:[
+  {n:"Jungfraujoch – Top of Europe",p:1,d:"A estação ferroviária mais alta da Europa, com o glaciar Aletsch. Reserve um dia inteiro e escolha o dia de céu aberto."},
+  {n:"Lauterbrunnen & Mürren",p:1,d:"Vale das cachoeiras e vila suspensa sem carros. É o cenário mais bonito da região."},
+  {n:"Schilthorn – Piz Gloria",p:2,d:"Mirante de 360° com mais de 200 picos visíveis em dia claro."},
+  {n:"Männlichen",p:2,d:"Reabre em 12/12. Vista frontal do Eiger, do Mönch e da Jungfrau, com caminhada fácil na neve."},
+  {n:"Iseltwald (Lago Brienz)",p:2,d:"Píer de água turquesa, a 20 min. A luz é melhor no fim da tarde."},
+  {n:"Grindelwald (vila)",p:3,d:"Vila alpina aos pés do Eiger, bom passeio junto com o Jungfraujoch."},
+  {n:"Harder Kulm",p:3,d:"FECHADO no inverno (funicular só de abril a novembro)."}
+ ]
+},
+{
+ id:"verona", name:"Verona", country:"Itália", flag:"🇮🇹", color:"linear-gradient(135deg,#3b1d1d,#9a4a3a)", bar:"#9a4a3a",
+ dates:"14/12 → 16/12", nights:2, weather:"0–7 °C · neblina comum", sunset:"~16h30",
+ transport:"De carro na Itália · Saída: Roma (~5h30 de autoestrada, com parada em Bolonha)",
+ lead:"Cidade de Romeu e Julieta, com a estrela de Natal saindo da Arena e mercado de Natal na Piazza dei Signori. Com o carro, vale um passeio ao Lago de Garda ou ao Valpolicella.",
+ alerts:[
+  {c:"red",t:"<b>ZTL: não entre de carro no centro histórico</b>. As câmeras multam automaticamente e a multa chega meses depois via locadora. Se o hotel for dentro da ZTL, peça para ele cadastrar a placa."},
+  {c:"green",t:"<b>Parada perfeita no caminho para Roma</b>: Bolonha fica a 1h30 de Verona. Almoço de tortellini e tagliatelle al ragù no Trattoria Anna Maria ou na Osteria dell'Orsa e depois mais 4h até Roma."},
+  {c:"",t:"<b>Lago de Garda</b>: Sirmione fica a 35 min de carro, com castelo sobre a água e cidade medieval. É bonito mesmo no inverno, só com menos movimento."}
+ ],
+ days:[
+  {d:"14",w:"Seg",t:"Chegada · Arena & Piazza delle Erbe",n:"Estacione fora da ZTL",m:"Viagem desde Interlaken.",a:"Mercado de Natal da Piazza Bra com a Stella Cometa saindo da Arena → Via Mazzini → Casa de Julieta → Piazza delle Erbe e Piazza dei Signori (mercado).",e:"Spritz no Caffè Filippini e jantar na Antica Bottega del Vino."},
+  {d:"15",w:"Ter",t:"Lago de Garda ou Valpolicella",n:"Uma das vantagens de estar de carro",m:"Sirmione: Castello Scaligero e Grotte di Catullo. Alternativa: degustação de Amarone no Valpolicella (agende antes; muitas vinícolas atendem só com hora marcada em dezembro).",a:"Volta a Verona → Torre dei Lamberti e Castel San Pietro ao pôr do sol, com a cidade inteira lá embaixo.",e:"Jantar no Al Pompiere."},
+  {d:"16",w:"Qua",t:"Estrada para Roma (via Bolonha)",n:"Atenção: a Osteria Sottoriva fecha às quartas",m:"Saída às 9h.",a:"Almoço em Bolonha (~1h30) e continuação para Roma (~4h).",e:"Chegada a Roma. Devolva o carro."}
+ ],
+ food:[
+  {n:"Trattoria Al Pompiere",t:"Veronese tradicional",p:3,m:["almoço","jantar"],h:"Seg–Sáb · almoço e jantar (fecha dom)",a:"Perto da Casa de Julieta",w:"Paredes de fotos antigas e uma das melhores tábuas de salumi do Vêneto.",o:"Salumi e queijos, risotto all'Amarone e bollito misto."},
+  {n:"Antica Bottega del Vino",t:"Osteria histórica de vinho",p:4,m:["almoço","jantar"],h:"Diário · almoço e jantar (confirme)",a:"Via Scudo di Francia",w:"Desde o século XVI, com adega de milhares de rótulos. É o lugar dos produtores da região.",o:"Pastissada de caval ou risotto, com um Amarone."},
+  {n:"Osteria Sottoriva",t:"Osteria veronese",p:2,m:["almoço","jantar"],h:"Fecha às quartas · confirme",a:"Sottoriva · sob as arcadas",w:"Osteria pequena e autêntica, à beira do Adige, com cozinha da avó.",o:"Bigoli al ragù d'anatra e polenta."},
+  {n:"Osteria Al Duca",t:"Veronese caseiro",p:2,m:["almoço","jantar"],h:"Seg–Sáb · confirme",a:"Casa de Romeu (Via Arche Scaligere)",w:"Menu fixo honesto e preço justo, no prédio atribuído à família Montecchi.",o:"Menu completo do dia e gnocchi."},
+  {n:"Locanda 4 Cuochi",t:"Italiano contemporâneo",p:3,m:["almoço","jantar"],h:"Confirme dias",a:"Perto da Arena",w:"Cozinha aberta e releituras modernas de pratos clássicos. Os jovens veroneses vão muito.",o:"Pratos sazonais e sobremesas da casa."},
+  {n:"Pizzeria Du de Cope",t:"Pizza napoletana",p:1,m:["almoço","jantar"],h:"Diário · almoço e jantar",a:"Galleria Pellicciai",w:"Forno a lenha e massa bem fermentada. Para uma noite leve.",o:"Margherita e diavola."},
+  {n:"Osteria del Bugiardo",t:"Bar de vinho / osteria",p:1,m:["almoço","jantar"],h:"Diário · até tarde",a:"Corso Porta Borsari",w:"Ponto de encontro dos veroneses no aperitivo. É da vinícola Buglioni, do Valpolicella.",o:"Taça de Valpolicella Ripasso com cicchetti."}
+ ],
+ night:[
+  {n:"Caffè Filippini",t:"Bar histórico · Piazza delle Erbe",h:"Diário · até tarde",w:"Desde 1901. O spritz veronese mais tradicional fica aqui."},
+  {n:"Terrazza Bar Al Ponte",t:"Terraço sobre o Adige",h:"Confirme horário de inverno",w:"Vista da Ponte Pietra e do Castel San Pietro iluminados."},
+  {n:"Castel San Pietro",t:"Mirante ao pôr do sol",h:"Funicular ou escadaria",w:"A vista mais bonita de Verona, perfeita no fim da tarde."},
+  {n:"Antica Bottega del Vino (balcão)",t:"Taça de vinho no bar",h:"Diário",w:"Ótimo para um Amarone em taça depois do jantar."}
+ ],
+ visit:[
+  {n:"Arena di Verona",p:1,d:"Anfiteatro romano do século I. Em dezembro tem a estrela de Natal saindo da Arena."},
+  {n:"Piazza delle Erbe & dei Signori",p:1,d:"Coração medieval da cidade, com mercado de Natal na Signori."},
+  {n:"Castel San Pietro",p:1,d:"Mirante sobre a cidade e o rio. Vá ao pôr do sol."},
+  {n:"Casa de Julieta",p:2,d:"O pátio com a varanda. Rápido, e cedo há menos gente."},
+  {n:"Torre dei Lamberti",p:2,d:"84 m com elevador e vista de 360° dos telhados."},
+  {n:"Sirmione (Lago de Garda)",p:2,d:"Castelo sobre a água a 35 min de carro."},
+  {n:"Castelvecchio & Ponte Scaligero",p:3,d:"Fortaleza e ponte do século XIV, com museu de arte."}
+ ]
+},
+{
+ id:"roma", name:"Roma", country:"Itália", flag:"🇮🇹", color:"linear-gradient(135deg,#3a1414,#8f2a2a)", bar:"#8f2a2a",
+ dates:"16/12 → 22/12", nights:6, weather:"4–13 °C", sunset:"~16h40",
+ transport:"Chegada de carro: devolva o carro na chegada ou deixe numa garagem fora da ZTL",
+ lead:"Seis noites para viver Roma sem correria: o mercado de Natal na Piazza Navona, presépios nas igrejas, o Angelus do Papa no domingo e a melhor cozinha romana em bairros como Testaccio e Monteverde.",
+ alerts:[
+  {c:"red",t:"<b>Carro em Roma</b>: a ZTL do centro tem câmeras e multa automática. O ideal é devolver o carro na chegada (16/12) e andar a pé, de táxi ou de metrô. Para um bate-volta (Tivoli ou Orvieto), alugue de novo por um dia."},
+  {c:"red",t:"<b>Museus Vaticanos fecham aos domingos</b> (exceto o último do mês, que é 27/12). Reserve para sexta, 18/12. A Galleria Borghese fecha às segundas e exige reserva."},
+  {c:"",t:"<b>Pantheon</b> custa €7 com horário reservado no site oficial. Cuidado com sites revendedores."},
+  {c:"green",t:"<b>Domingo, 20/12 ao meio-dia</b>: Angelus do Papa na janela da Praça São Pedro. É gratuito e não precisa de ingresso."}
+ ],
+ days:[
+  {d:"16",w:"Qua",t:"Chegada a Roma",n:"Devolva o carro",m:"Estrada desde Verona, com almoço em Bolonha.",a:"Check-in.",e:"Passeio noturno de Trevi ao Pantheon e à Piazza Navona (mercado de Natal). Jantar no Armando al Pantheon (reserve)."},
+  {d:"17",w:"Qui",t:"Coliseu · Fórum · Palatino · Monti",n:"Ingresso do Coliseu: compre para este dia",m:"Coliseu às 9h → Fórum Romano → Palatino. Reserve 4h para os três.",a:"Almoço no bairro Monti → Piazza Venezia, Vittoriano (elevador com vista) e Campidoglio.",e:"Jantar no Roscioli Salumeria."},
+  {d:"18",w:"Sex",t:"Vaticano",n:"Reserve o primeiro horário",m:"Museus Vaticanos e Capela Sistina (de 3 a 4h).",a:"Basílica de São Pedro e subida à cúpula (551 degraus, ou elevador até metade) → almoço no Pizzarium.",e:"Castel Sant'Angelo ao entardecer e Ponte Sant'Angelo. Jantar em Prati ou Trastevere."},
+  {d:"19",w:"Sáb",t:"Centro histórico & Galleria Borghese",n:"",m:"Pantheon às 9h → Sant'Ignazio (teto em trompe-l'œil) → Fontana di Trevi cedo.",a:"Galleria Borghese (2h, reservada) → Villa Borghese → Terrazza del Pincio → Piazza del Popolo e Via del Corso.",e:"Escadaria da Espanha e Via Condotti iluminadas. Drink no Terrazza Borromini e jantar no Da Teo, em Trastevere."},
+  {d:"20",w:"Dom",t:"Angelus · Trastevere · Gianicolo",n:"Domingo romano",m:"Feira de Porta Portese (domingo cedo) → Trastevere: Santa Maria in Trastevere.",a:"Angelus às 12h em São Pedro, ou almoço longo no Da Cesare al Casaletto.",e:"Pôr do sol no Gianicolo e jantar no Da Remo (pizza romana fina). Atenção: a Da Remo fecha domingo, então troque com segunda."},
+  {d:"21",w:"Seg",t:"Testaccio · Aventino · Via Ápia",n:"Último dia completo",m:"Mercato di Testaccio (comida de rua) → Aventino: buraco da fechadura dos Cavaleiros de Malta e Giardino degli Aranci.",a:"Circo Máximo → Via Ápia Antiga e Catacumbas de San Callisto (de bicicleta ou táxi). Alternativa: bate-volta a Tivoli (Villa d'Este).",e:"Jantar de despedida no Checchino dal 1887 ou no Flavio al Velavevodetto, ambos em Testaccio, e drink no 47 Circus Roof Garden."},
+  {d:"22",w:"Ter",t:"Partida",n:"Arrivederci",m:"Último cornetto e cappuccino no balcão.",a:"—",e:"—"}
+ ],
+ food:[
+  {n:"Armando al Pantheon",t:"Romano clássico · desde 1961",p:3,m:["almoço","jantar"],h:"Seg–Sex almoço e jantar · Sáb almoço · fecha dom",a:"A 50 m do Pantheon",w:"Família no comando há três gerações. Ao lado do monumento mais turístico, cheio de romanos. Reserve com semanas de antecedência.",o:"Cacio e pepe, abbacchio e a torta della nonna."},
+  {n:"Roscioli Salumeria con Cucina",t:"Salumeria & cozinha romana",p:4,m:["almoço","jantar"],h:"Diário · ~12h30–16h / 19h–23h30",a:"Campo de' Fiori",w:"Balcão de frios e queijos de outro nível e a carbonara de referência da cidade. Reserve.",o:"Carbonara, burrata e prosciutto de Cinta Senese."},
+  {n:"Da Cesare al Casaletto",t:"Trattoria romana",p:2,m:["almoço","jantar"],h:"Fecha às quartas · confirme",a:"Monteverde · bonde 8",w:"Para muitos chefs romanos, a melhor trattoria da cidade. Fica longe do centro, só com locais.",o:"Fritti (polpette di bollito), gricia e coda alla vaccinara."},
+  {n:"Flavio al Velavevodetto",t:"Romano de Testaccio",p:2,m:["almoço","jantar"],h:"Diário · almoço e jantar",a:"Testaccio · construído no Monte dei Cocci",w:"Paredes feitas de ânforas romanas e cozinha popular romana exemplar.",o:"Amatriciana, carciofi alla giudia e polpette."},
+  {n:"Checchino dal 1887",t:"Quinto quarto (miúdos romanos)",p:4,m:["almoço","jantar"],h:"Ter–Sáb · fecha dom à noite e seg",a:"Testaccio",w:"Onde nasceu a cozinha do matadouro romano. Uma das adegas mais antigas da cidade.",o:"Rigatoni con la pajata e coda alla vaccinara."},
+  {n:"Trattoria Da Teo",t:"Trattoria de Trastevere",p:2,m:["almoço","jantar"],h:"Seg–Sáb · fecha dom",a:"Trastevere · Piazza dei Ponziani",w:"Trastevere de verdade, longe da rua dos garçons que puxam cliente na porta.",o:"Carbonara, saltimbocca e carciofi."},
+  {n:"Pizzeria Da Remo",t:"Pizza romana",p:1,m:["jantar"],h:"Seg–Sáb · ~19h–1h · fecha dom",a:"Testaccio",w:"Pizza fina e crocante, mesas de rua e fila de romanos. Não aceita reserva: chegue às 19h.",o:"Pizza capricciosa e supplì."},
+  {n:"Pizzarium (Bonci)",t:"Pizza al taglio",p:1,m:["almoço"],h:"Diário · ~11h–22h",a:"Perto do Vaticano",w:"Pizza em pedaço de nível mundial, a melhor saída para o almoço do dia do Vaticano. Come-se em pé.",o:"Peça 3 ou 4 sabores do dia, pesados por fatia."}
+ ],
+ night:[
+  {n:"Terrazza Borromini",t:"Terraço · Piazza Navona",h:"Diário · janelas fechadas no inverno",w:"Vista da cúpula de Sant'Agnese e do mercado de Natal lá embaixo."},
+  {n:"Terrazza Les Etoiles",t:"Rooftop · Prati",h:"Bar diário ~17h30–24h · área interna aquecida",w:"A cúpula de São Pedro bem de frente. Aberto o ano todo."},
+  {n:"47 Circus Roof Garden",t:"Rooftop · Bocca della Verità",h:"Aberto o ano todo · reserve",w:"Vista do Circo Máximo e do Palatino. Perfeito depois do jantar em Testaccio."},
+  {n:"Le Cupole / Minerva Roof Garden",t:"Bar no Hotel Minerva",h:"Diário · no inverno funciona coberto",w:"Vista das cúpulas e do Pantheon a poucos passos."},
+  {n:"Terrazza Caffarelli",t:"Café dos Museus Capitolinos",h:"Diurno · horário do museu",w:"Café ou aperitivo com vista dos telhados. A melhor relação custo-vista de Roma."}
+ ],
+ visit:[
+  {n:"Coliseu · Fórum · Palatino",p:1,d:"Ingresso combinado. Reserve 4h e use sapato confortável."},
+  {n:"Museus Vaticanos & Capela Sistina",p:1,d:"Reserve o primeiro horário de sexta (18/12). Fecha aos domingos."},
+  {n:"Basílica de São Pedro & Cúpula",p:1,d:"Gratuita, com fila de segurança. A subida à cúpula é paga e a vista compensa."},
+  {n:"Pantheon",p:1,d:"€7 com horário marcado. Vá às 9h."},
+  {n:"Piazza Navona & mercado de Natal",p:1,d:"Mercado tradicional da Befana com presépios e doces."},
+  {n:"Galleria Borghese",p:1,d:"Bernini e Caravaggio em 2h de visita. Reserva obrigatória e fecha às segundas."},
+  {n:"Fontana di Trevi",p:2,d:"Cedo pela manhã ou tarde da noite."},
+  {n:"Trastevere & Gianicolo",p:2,d:"Bairro boêmio e o melhor pôr do sol de Roma."},
+  {n:"Aventino & Testaccio",p:2,d:"Buraco da fechadura, Jardim das Laranjeiras e o bairro gastronômico mais romano da cidade."},
+  {n:"Via Ápia & Catacumbas",p:3,d:"Estrada romana original. Vá de bike elétrica ou táxi."},
+  {n:"Tivoli – Villa d'Este",p:3,d:"Jardins e fontes renascentistas a 40 min de carro."}
+ ]
+}
+];
+
+/* ---------- MERCADOS DE NATAL ---------- */
+const MARKETS = {
+ paris:{note:"Paris tem vários mercados pequenos espalhados. Os três primeiros abaixo cabem no roteiro sem desvio; o de La Défense é o maior, mas fica fora do centro.",
+ list:[
+  {n:"Marché de Noël des Tuileries (La Magie de Noël)",addr:"Jardin des Tuileries · entrada pela Place de la Concorde / Rue de Rivoli, 75001",dates:"14/11/2026 → 03/01/2027",hours:"Diário · 11h–23h30",fit:"Qua 02/12, logo depois do Louvre (fica colado ao museu)",what:"Roda-gigante com vista do Louvre e da Concorde, parque de diversões à moda antiga e chalés gastronômicos de toda a França.",eat:"Vin chaud, tartiflette, crêpe de Nutella, churros e marrons chauds (castanhas assadas)."},
+  {n:"Marché de Noël de Notre-Dame",addr:"Square René Viviani · 2 rue du Fouarre / quai de Montebello, 75005",dates:"26/11 → 27/12/2026",hours:"Diário · 10h–20h (21h no fim de semana)",fit:"Seg 30/11, junto com a visita à Notre-Dame",what:"Mercado pequeno, só de artesãos franceses, de frente para a catedral. A praça tem a árvore mais antiga de Paris, de cerca de 400 anos.",eat:"Vin chaud artesanal, pain d'épices e queijos regionais."},
+  {n:"Marché de Noël Alsacien",addr:"Parvis da Gare de l'Est · lado da rue d'Alsace, 75010",dates:"02/12 → 18/12/2026",hours:"Confirme no local",fit:"Qui 03/12, antes do Eurostar: fica a 5 min a pé da Gare du Nord",what:"Um pedaço da Alsácia, a região que inventou a tradição dos mercados de Natal na França.",eat:"Flammekueche, bredele (biscoitos de Natal), kougelhopf, choucroute e vin chaud alsacien."},
+  {n:"Marché de Noël de La Défense",addr:"Parvis de La Défense, 92 · Metrô 1 ou RER A",dates:"12/11 → 31/12/2026",hours:"Diário · confirme",fit:"Opcional: só se sobrar uma tarde",what:"O maior mercado de Natal da região de Paris, entre os arranha-céus, com centenas de chalés.",eat:"Raclette, aligot (purê com queijo que estica) e foie gras."}
+ ]},
+ londres:{note:"Londres mistura mercados de Natal com parque de diversões. Os do centro (Southbank, Leicester e Trafalgar) dá para fazer a pé numa mesma noite.",
+ list:[
+  {n:"Southbank Centre Winter Market",addr:"The Queen's Walk, SE1 8XX · ao lado da London Eye",dates:"02/11/2026 → início de jan/2027",hours:"Diário · ~11h–22h (confirme)",fit:"Sex 04/12 à noite, atravessando a Westminster Bridge",what:"Chalés de madeira à beira do Tâmisa, com vista do Big Ben iluminado. É o mais charmoso dos centrais.",eat:"Raclette, hot cider, mulled wine e churros."},
+  {n:"Christmas in Leicester Square",addr:"Shakespeare Fountain, 4 Leicester Square, WC2H 7DE",dates:"A partir de 18/11/2026",hours:"Diário · confirme",fit:"Qui 03/12, antes ou depois do musical (fica ao lado dos teatros)",what:"Chalés de estilo vintage e um Spiegeltent com cabaré e circo (ingresso pago).",eat:"Mulled wine e doces de Natal."},
+  {n:"Trafalgar Square Christmas Market",addr:"Trafalgar Square, WC2N 5DS",dates:"09/11/2026 → 02/01/2027",hours:"Diário · confirme",fit:"Sex 04/12, no caminho de Westminster para o Soho",what:"A árvore de Natal que a Noruega dá a Londres todo ano e coros cantando carols à noite.",eat:"Mince pies e mulled wine."},
+  {n:"Hyde Park Winter Wonderland",addr:"Hyde Park, W2 2UH · metrô Hyde Park Corner ou Marble Arch",dates:"19/11/2026 → 03/01/2027",hours:"Diário · ~10h–21h30 (confirme)",fit:"Opcional: Sáb 05/12 à noite",what:"Mais parque temático que mercado: roda-gigante, pista de patinação, circo, bares bávaros e centenas de chalés. Reserve o horário de entrada no site oficial.",eat:"Bratwurst, pretzel e Glühwein (é o lado alemão de Londres)."},
+  {n:"Covent Garden & Borough Market",addr:"Covent Garden Piazza, WC2E 8RF · Borough Market, SE1 9AL",dates:"Decoração de Natal desde meados de nov",hours:"Horário das lojas e do mercado",fit:"Covent Garden na Qui 03/12; Borough no Sáb 05/12 de manhã",what:"Covent Garden tem a árvore gigante e a decoração mais fotogênica de Londres. No Borough Market, as bancas montam versões natalinas.",eat:"No Borough: raclette de rua, ostras e mince pies."}
+ ]},
+ bruxelas:{note:"Winter Wonders (Plaisirs d'Hiver) acontece de 27/11/2026 a 03/01/2027, das 12h às 22h. São mais de 200 chalés num percurso iluminado de uns 2 km, do Grand-Place até o Marché aux Poissons. Faça tudo a pé, de uma vez, ao anoitecer.",
+ list:[
+  {n:"Grand-Place: árvore, presépio e show de luz",addr:"Grand-Place, 1000 Bruxelas",dates:"27/11/2026 → 03/01/2027",hours:"Show de luz e som nas fachadas depois do anoitecer (confirme os horários)",fit:"Dom 06/12 à noite e Seg 07/12",what:"Projeções e música sobre as fachadas douradas das guildas, Patrimônio da UNESCO. É o momento mais bonito da passagem por Bruxelas.",eat:"Dê a volta até as Galeries Saint-Hubert e prove um praliné na Neuhaus, a loja onde ele foi inventado."},
+  {n:"Bourse & Boulevard Anspach",addr:"Place de la Bourse, 1000 Bruxelas",dates:"27/11/2026 → 03/01/2027",hours:"12h–22h",fit:"No meio do percurso",what:"Chalés de artesanato e decoração no calçadão do antigo prédio da Bolsa.",eat:"Caricoles (escargots de rua em caldo apimentado), que é o petisco de Natal mais bruxelense."},
+  {n:"Sainte-Catherine & Marché aux Poissons",addr:"Place Sainte-Catherine / Quai aux Briques, 1000 Bruxelas",dates:"27/11/2026 → 03/01/2027",hours:"12h–22h",fit:"Fim do percurso, perfeito para jantar por ali",what:"O coração do mercado: a maior concentração de chalés gastronômicos, roda-gigante e, normalmente, pista de patinação. A localização de 2026 ainda não foi confirmada.",eat:"Ostras com champanhe em pé, gaufre de Liège e péket quente (o gin belga)."},
+  {n:"Place De Brouckère",addr:"Place De Brouckère, 1000 Bruxelas",dates:"Até início de jan/2027",hours:"12h–22h",fit:"Passagem entre a Bourse e Sainte-Catherine",what:"Em 2025 recebeu a pista de patinação e o curling. Confirme o que fica ali em 2026.",eat:"Vin chaud e croquettes de crevettes."}
+ ]},
+ colonia:{note:"Colônia é a capital alemã dos mercados de Natal, com uns 7 grandes no centro, todos a pé. Cada um tem sua caneca colecionável: você paga um depósito (Pfand) e devolve no fim ou leva de lembrança.",
+ list:[
+  {n:"Weihnachtsmarkt am Kölner Dom",addr:"Roncalliplatz, 50667 Köln · ao lado da Catedral e da estação",dates:"16/11 → 23/12/2026",hours:"Dom–Qua 11h–21h · Qui–Sex 11h–22h · Sáb 10h–22h",fit:"Ter 08/12, logo na chegada (fica a 2 min da estação)",what:"O mercado mais famoso da Alemanha, com a Catedral gótica de fundo, um teto de luzes sobre os chalés e shows gratuitos no palco.",eat:"Glühwein na caneca do Dom, Reibekuchen com Apfelmus e Printen."},
+  {n:"Heinzels Wintermärchen",addr:"Alter Markt & Heumarkt, 50667 Köln",dates:"23/11/2026 → 10/01/2027 (Alter Markt até 23/12)",hours:"Diário · 11h–22h",fit:"Ter 08/12 à noite: é o mais típico de Colônia",what:"Tema dos Heinzelmännchen, gnomos da lenda local que faziam o trabalho da cidade à noite. No Heumarkt há uma pista de patinação de mais de 100 m entre os chalés; no Alter Markt, uma rua de artesãos.",eat:"Feuerzangenbowle (ponche com cone de açúcar flambado no rum) e Flammkuchen."},
+  {n:"Markt der Engel",addr:"Neumarkt, 50667 Köln · U-Bahn Neumarkt",dates:"16/11 → 23/12/2026",hours:"A partir das 11h (Ter–Qui até 21h)",fit:"Qua 09/12 ao entardecer",what:"O mais romântico: estrelas penduradas nas árvores e anjos fantasiados circulando entre os chalés. Vá depois das 17h.",eat:"Waffle, crêpe e Glühwein branco."},
+  {n:"Hafen-Weihnachtsmarkt",addr:"Rheinauhafen · junto ao Museu do Chocolate (Am Schokoladenmuseum 1a)",dates:"13/11/2026 → 03/01/2027",hours:"Diário · confirme",fit:"Qua 09/12, junto com o Museu do Chocolate",what:"Mercado à beira do Reno, com tendas brancas que lembram velas de navio e clima marítimo.",eat:"Fischbrötchen (sanduíche de peixe) e Glühwein com rum."}
+ ]},
+ frankfurt:{note:"O Frankfurter Weihnachtsmarkt vem de 1393 e é um dos mais antigos da Alemanha. Em 2026 vai de 23/11 a 22/12, de Seg a Sáb das 10h às 21h e Dom das 11h às 21h. É um só mercado, espalhado por praças vizinhas.",
+ list:[
+  {n:"Römerberg",addr:"Römerberg, 60311 Frankfurt",dates:"23/11 → 22/12/2026",hours:"Seg–Sáb 10h–21h · Dom 11h–21h",fit:"Qui 10/12 à tarde",what:"A praça medieval da prefeitura (Römer), com árvore de 26 m e cerca de 25 mil luzes, e um carrossel antigo. O Glockenspiel da Nikolaikirche toca às 17h05 (horário de 2025; confirme).",eat:"Heißer Apfelwein (vinho de maçã quente), alternativa local ao Glühwein."},
+  {n:"Paulsplatz – Mercado dos Artistas",addr:"Paulsplatz, 60311 Frankfurt",dates:"24/11 → 20/12/2026",hours:"Horário do mercado",fit:"A 2 min do Römerberg",what:"Mercado dos artistas da cidade, com exposição gratuita dentro da Paulskirche, berço do primeiro parlamento alemão.",eat:"Bethmännchen, o marzipã de Natal típico de Frankfurt."},
+  {n:"Mainkai",addr:"Mainkai, à beira do rio Main",dates:"23/11 → 22/12/2026",hours:"Horário do mercado",fit:"No caminho até a ponte Eiserner Steg e Sachsenhausen",what:"Trecho à beira-rio com a skyline ao fundo. É a passagem natural até o jantar.",eat:"Heißmaroni (castanhas quentes) e Reibekuchen."},
+  {n:"WeihnachtsRoßmarkt",addr:"Roßmarkt, 60311 Frankfurt",dates:"23/11 → 22/12/2026",hours:"Horário do mercado",fit:"Opcional, perto da Hauptwache",what:"Clima mais urbano, com roda-gigante no meio dos prédios.",eat:"Quetschemännchen (bonequinhos feitos de ameixa seca) para levar de lembrança."}
+ ]},
+ interlaken:{note:"Atenção: o mercado de Natal de Interlaken (Kursaalgarten) acontece só de 18 a 20/12/2026, depois que vocês saem. A solução é Berna: o trem de Frankfurt para Interlaken passa por lá, e os 4 mercados da capital suíça estão abertos em 11/12. Deixem a bagagem nos armários da estação e fiquem 3 ou 4 horas.",
+ list:[
+  {n:"Berna · Weihnachtsmarkt Waisenhausplatz",addr:"Waisenhausplatz, 3011 Bern · 5 min a pé da estação",dates:"27/11 → 24/12/2026",hours:"Diário · confirme",fit:"Sex 11/12, parada no trem Frankfurt → Interlaken",what:"O mercado principal de Berna, com mais de 50 chalés e cervejarias locais.",eat:"Raclette na hora, Glühwein e Lebkuchen."},
+  {n:"Berna · Berner Münster Weihnachtsmarkt",addr:"Münsterplatz, 3000 Bern · 10–15 min a pé da estação",dates:"28/11 → 24/12/2026",hours:"Seg–Qui 11h–18h30 · Sex 11h–20h · Sáb–Dom 10h–18h",fit:"Sex 11/12, aberto até as 20h",what:"Só artesãos que fazem as próprias peças, aos pés da catedral de torre mais alta da Suíça. É o mais bonito e o menos comercial.",eat:"Glühwein na caneca do Münster e Berner Haselnusslebkuchen (biscoito de avelã)."},
+  {n:"Berna · Berner Sternenmarkt",addr:"Kleine Schanze, ao lado do Parlamento Federal (Bundeshaus)",dates:"19/11 → 27/12/2026",hours:"Seg–Sáb 11h–22h · Dom 11h–20h",fit:"Sex 11/12 à noite, se quiserem jantar em Berna",what:"Mercado num parque com vista dos Alpes e um chalé de fondue. Abre até mais tarde.",eat:"Fondue no chalé, que é o jantar suíço de mercado de Natal."},
+  {n:"Interlaken · Árvore da Höhematte",addr:"Höhematte, em frente ao Grand Café Schuh · Höheweg 56, 3800 Interlaken",dates:"Acesa desde 28/11/2026",hours:"Sempre",fit:"Qualquer noite em Interlaken",what:"Árvore gigante decorada no gramado central, com a Jungfrau ao fundo. É a foto de Natal de Interlaken.",eat:"Chocolate quente no Café Schuh, ao lado."}
+ ]},
+ verona:{note:"Em 2026 o mercado ocupa três praças, de 20/11 a 27/12. Horário: Dom–Qui 11h–21h e Sex–Sáb 11h–23h (confirme). As praças ficam a poucos minutos a pé umas das outras.",
+ list:[
+  {n:"Piazza Bra – \"Il Cuore Pulsante\"",addr:"Piazza Bra, 37121 Verona",dates:"20/11 → 27/12/2026",hours:"Dom–Qui 11h–21h · Sex–Sáb 11h–23h",fit:"Seg 14/12, na chegada",what:"O mercado principal, ao lado da Arena, com a Stella Cometa: a estrela gigante de aço que sai do anfiteatro romano. É o cartão-postal do Natal veronês.",eat:"Pandoro fresco (nasceu em Verona), vin brulé e castanhas."},
+  {n:"Piazza dei Signori – \"Il Villaggio Flover\"",addr:"Piazza dei Signori, 37121 Verona",dates:"20/11 → 27/12/2026",hours:"Horário do mercado",fit:"Seg 14/12 à noite, ao lado da Piazza delle Erbe",what:"Aldeia temática na praça medieval mais elegante da cidade, com a estátua de Dante no centro.",eat:"Polenta com queijo, strudel e cioccolata calda densa (chocolate quente italiano)."},
+  {n:"Piazza Sacco e Vanzetti (Arsenale) – \"Il Magico Mondo del Ghiaccio\"",addr:"Piazza Sacco e Vanzetti, área do Arsenale, Verona",dates:"Temporada de Natal (confirme)",hours:"Confirme",fit:"Opcional: atravessando a Ponte di Castelvecchio",what:"Área com tema de gelo. A pista de patinação de 2026 ainda não foi confirmada.",eat:"Lanches de rua."}
+ ]},
+ roma:{note:"Roma tem menos tradição de mercado do que a Alemanha; o Natal romano é sobre presépios. O Comune ainda não publicou as datas de 2026 da Piazza Navona; em 2025 o mercado foi de 1º/12 a 6/1. Confirme ao chegar.",
+ list:[
+  {n:"Mercatino di Natale di Piazza Navona",addr:"Piazza Navona, 00186 Roma",dates:"Esperado: início de dez → 06/01 (a confirmar)",hours:"Até tarde",fit:"Qua 16/12 à noite e Sáb 19/12",what:"O mercado histórico da Befana, a bruxa boa que traz presentes no Dia de Reis. Bancas de figuras de presépio, carrossel e artistas de rua em volta da fonte de Bernini.",eat:"Torrone, croccante, zucchero filato e caldarroste (castanhas assadas)."},
+  {n:"Árvore e presépio da Praça São Pedro",addr:"Piazza San Pietro, Cidade do Vaticano",dates:"Inaugurados em dezembro",hours:"Praça aberta; à noite fica iluminada",fit:"Sex 18/12 (Vaticano) e Dom 20/12 (Angelus)",what:"Presépio em tamanho real, montado a cada ano por uma região ou país diferente, e a árvore enorme. Na colunata costuma haver a mostra \"100 Presepi\" (confirme 2026).",eat:"—"},
+  {n:"Mercato Monti – edição de Natal",addr:"Via Leonina 46-48, 00184 Roma (Rione Monti)",dates:"Fins de semana de dezembro",hours:"Sáb e Dom · confirme",fit:"Sáb 19/12 ou Dom 20/12",what:"Mercado de designers locais, vintage e moda independente, no bairro mais charmoso perto do Coliseu.",eat:"Aperitivo nos bares da Piazza della Madonna dei Monti, logo ao lado."},
+  {n:"Mercatino di Piazza Mazzini",addr:"Piazza Giuseppe Mazzini, 00195 Roma (Prati)",dates:"Dezembro",hours:"Confirme",fit:"Sex 18/12, depois do Vaticano",what:"Mercado de bairro onde o antiquário de sempre vira mercado de Natal. Só tem romano.",eat:"—"},
+  {n:"Christmas World",addr:"Villa Borghese, Roma",dates:"27/11/2026 → 10/01/2027",hours:"Confirme · ingresso pago",fit:"Opcional: Sáb 19/12, junto da Galleria Borghese",what:"Parque temático de Natal no parque da Villa Borghese, com pista de patinação e Casa do Papai Noel. Mais família do que tradição.",eat:"Comida de rua dos chalés."}
+ ]}
+};
+
+/* ---------- NÃO PODE FALTAR ---------- */
+const MUSTS = {
+ paris:[
+  {c:"Comer",n:"Baguette e croissant de padaria premiada",d:"A padaria que vence o Grand Prix de la Baguette de Paris fornece pão ao Palácio do Eliseu por um ano. Procure \"Meilleure baguette\" na fachada."},
+  {c:"Comer",n:"Soupe à l'oignon numa brasserie",d:"A sopa gratinada de cebola é a comida de inverno parisiense por excelência."},
+  {c:"Comer",n:"Macarons da Pierre Hermé",d:"Os parisienses preferem estes aos da Ladurée. Prove o Ispahan (rosa, lichia e framboesa)."},
+  {c:"Beber",n:"Chocolat chaud no Angelina",d:"Chocolate quente espesso, quase uma sobremesa, na Rue de Rivoli, em frente às Tuileries. Combine com o mercado de Natal."},
+  {c:"Fazer",n:"Vitrines animadas de Natal",d:"Galeries Lafayette e Printemps, no Boulevard Haussmann, montam vitrines mecânicas de Natal. É tradição parisiense ver com calma."},
+  {c:"Fazer",n:"Ver a Torre Eiffel cintilar",d:"Depois do anoitecer, a torre pisca por 5 minutos a cada hora cheia. A melhor vista é do Trocadéro."},
+  {c:"Curiosidade",n:"\"Bonjour\" é obrigatório",d:"Entrar numa loja ou café sem dizer bonjour é visto como grosseria, e o atendimento muda na hora."},
+  {c:"Curiosidade",n:"A conta não vem sozinha",d:"Peça \"l'addition, s'il vous plaît\". Água de torneira é grátis: peça \"une carafe d'eau\". O serviço já está incluído no preço."}
+ ],
+ londres:[
+  {c:"Comer",n:"Full English breakfast",d:"Ovos, bacon, salsicha, feijão, cogumelos, tomate e torrada. É o combustível ideal para um dia de 8h de passeio."},
+  {c:"Comer",n:"Mince pies e Christmas pudding",d:"As tortinhas de frutas secas são o sabor do Natal inglês e aparecem em todo café e mercado em dezembro."},
+  {c:"Comer",n:"Afternoon tea",d:"Scones com clotted cream e geleia, sanduichinhos e chá. A ordem (creme ou geleia primeiro) é motivo de briga entre Devon e Cornwall."},
+  {c:"Beber",n:"Pint num pub histórico",d:"Ye Olde Cheshire Cheese (Fleet Street, reconstruído em 1667) ou Lamb & Flag (Covent Garden). Peça uma ale em temperatura de adega."},
+  {c:"Fazer",n:"Luzes de Regent Street",d:"Os anjos gigantes sobre a rua, as luzes de Carnaby e de Covent Garden. Caminhe entre 17h e 20h."},
+  {c:"Curiosidade",n:"A árvore de Trafalgar vem da Noruega",d:"Desde 1947, Oslo manda todo ano um pinheiro para Londres em agradecimento pela ajuda britânica na Segunda Guerra."},
+  {c:"Curiosidade",n:"Fique à direita na escada rolante",d:"A esquerda é de quem anda. Os londrinos levam isso muito a sério."},
+  {c:"Curiosidade",n:"Gorjeta já vem na conta",d:"Muitos restaurantes incluem 12,5% de \"service charge\". Confira antes de dar mais."}
+ ],
+ bruxelas:[
+  {c:"Comer",n:"Gaufre de Liège × de Bruxelas",d:"A de Liège é densa, com pérolas de açúcar caramelizado, e se come pura, na rua. A de Bruxelas é retangular e leve. Locais não cobrem com chantilly e Nutella."},
+  {c:"Comer",n:"Frites de friterie",d:"No cone, fritas duas vezes, com maionese ou andalouse. É orgulho nacional, e eles avisam: não são \"french\" fries."},
+  {c:"Comer",n:"Praliné onde foi inventado",d:"Jean Neuhaus criou o bombom recheado em 1912 na loja da Galerie de la Reine, que segue aberta."},
+  {c:"Comer",n:"Croquettes de crevettes grises",d:"Croquete de camarão cinza do Mar do Norte, cremoso por dentro, com limão e salsinha frita."},
+  {c:"Beber",n:"Lambic, gueuze e kriek",d:"Cervejas de fermentação espontânea, que só existem na região de Bruxelas. Kriek é a de cereja."},
+  {c:"Beber",n:"Péket quente",d:"O gin/genever belga servido quente nos mercados de Natal. É forte e aquece rápido."},
+  {c:"Curiosidade",n:"Cada cerveja tem seu copo",d:"Bar belga sério serve cada rótulo no copo próprio da cervejaria. Se não tem o copo certo, às vezes nem vende."},
+  {c:"Curiosidade",n:"Manneken Pis tem mais de 1.000 roupas",d:"O guarda-roupa dele fica num museu (GardeRobe MannekenPis) e ele é vestido em datas especiais. Em dezembro, pode estar de Papai Noel."}
+ ],
+ colonia:[
+  {c:"Beber",n:"Kölsch na Stange",d:"Cerveja que só pode ser feita em Colônia, servida em copo fino de 200 ml. O Köbes (garçom) repõe sem perguntar até você tampar o copo com o porta-copos."},
+  {c:"Comer",n:"Halve Hahn",d:"Significa \"meio frango\", mas é pão de centeio com queijo gouda curado, mostarda e cebola. É a piada favorita da cidade."},
+  {c:"Comer",n:"Himmel un Ääd",d:"\"Céu e terra\": purê de batata (terra) com maçã (céu) e morcela frita. Clássico da Brauhaus."},
+  {c:"Comer",n:"Reibekuchen com Apfelmus",d:"Panqueca de batata frita com compota de maçã. É o cheiro dos mercados de Natal de Colônia."},
+  {c:"Beber",n:"Feuerzangenbowle",d:"Ponche de vinho quente com um cone de açúcar embebido em rum e flambado em cima. Peça no Heinzels."},
+  {c:"Curiosidade",n:"Eau de Cologne nasceu aqui",d:"A Farina-Haus (1709) é a fábrica de perfume mais antiga do mundo e tem museu. A 4711, na Glockengasse, tem a fonte de água de colônia."},
+  {c:"Curiosidade",n:"A Catedral já foi o prédio mais alto do mundo",d:"Levou 632 anos para ficar pronta (1248–1880) e foi a construção mais alta do planeta entre 1880 e 1884. Resistiu aos bombardeios da Segunda Guerra."},
+  {c:"Fazer",n:"Colecionar as canecas",d:"Cada mercado tem a sua. Pague o Pfand (depósito) e leve uma de cada de lembrança."}
+ ],
+ frankfurt:[
+  {c:"Beber",n:"Apfelwein no Bembel",d:"Vinho de maçã servido na jarra Bembel e no copo \"Gerippte\", com relevo em losangos. Peça \"sauergespritzt\" para vir misturado com água com gás."},
+  {c:"Comer",n:"Grüne Soße",d:"Molho frio de 7 ervas obrigatórias com ovos e batatas. Goethe adorava."},
+  {c:"Comer",n:"Handkäs mit Musik",d:"Queijo curado marinado com cebola. A \"música\" é a cebola, piada sobre o efeito dela mais tarde."},
+  {c:"Comer",n:"Frankfurter Würstchen",d:"A salsicha original que deu nome ao cachorro-quente \"frankfurter\". O nome é protegido."},
+  {c:"Comer",n:"Bethmännchen",d:"Bolinhas de marzipã com três metades de amêndoa. É o doce de Natal da cidade."},
+  {c:"Curiosidade",n:"Coroações de imperadores",d:"Por séculos, os imperadores do Sacro Império Romano-Germânico foram coroados na Catedral de Frankfurt, com banquete no Römer."},
+  {c:"Fazer",n:"Goethe-Haus",d:"A casa onde Goethe nasceu fica a 5 min do Römerberg. Dá para encaixar uma visita rápida se chegarem cedo."}
+ ],
+ interlaken:[
+  {c:"Comer",n:"Fondue moitié-moitié",d:"Metade Gruyère, metade Vacherin Fribourgeois. A crosta tostada no fundo da panela, \"la religieuse\", é a parte mais disputada."},
+  {c:"Comer",n:"Raclette, rösti e Älplermagronen",d:"O trio da comida alpina. Älplermagronen é o \"macarrão dos pastores\", com batata, queijo, cebola frita e purê de maçã."},
+  {c:"Comer",n:"Chocolate suíço de verdade",d:"Läderach (vende em placas quebradas) e a confeitaria Schuh. Leve para presente: na Suíça é mais barato do que no aeroporto."},
+  {c:"Beber",n:"Rugenbräu e Rivella",d:"Rugenbräu é a cerveja de Interlaken. Rivella é o refrigerante nacional suíço, feito de soro de leite (é sério, e é bom)."},
+  {c:"Curiosidade",n:"Pão que cai na fondue paga a rodada",d:"Tradição suíça: quem deixa o pedaço de pão cair na panela paga a próxima rodada de bebida."},
+  {c:"Curiosidade",n:"Interlaken quer dizer \"entre lagos\"",d:"A cidade fica entre o Lago de Thun e o Lago de Brienz, que vocês veem do alto."},
+  {c:"Curiosidade",n:"Um trem que atravessa o Eiger",d:"A ferrovia do Jungfraujoch foi inaugurada em 1912 e corre dentro de túneis escavados no Eiger e no Mönch, com janelas na face norte."},
+  {c:"Fazer",n:"Parada em Berna",d:"Capital suíça com centro medieval da UNESCO, a torre do relógio Zytglogge e 4 mercados de Natal. Fica no caminho de trem."}
+ ],
+ verona:[
+  {c:"Comer",n:"Pandoro, o \"pão de ouro\"",d:"Nasceu em Verona: Domenico Melegatti patenteou a receita em 1894. Prove fresco numa pasticceria, com açúcar de confeiteiro por cima."},
+  {c:"Comer",n:"Bollito misto com pearà",d:"Carnes cozidas com pearà, o molho veronês de pão, tutano e muita pimenta. É prato de inverno de domingo."},
+  {c:"Comer",n:"Risotto all'Amarone",d:"Risoto com o vinho tinto mais nobre da região."},
+  {c:"Comer",n:"Pastissada de caval",d:"Cozido de carne de cavalo com polenta. Polêmico para estrangeiros, mas é tradição de séculos na cidade."},
+  {c:"Beber",n:"Amarone della Valpolicella",d:"Feito com uvas secas por meses antes da prensagem: encorpado e potente. Para preço menor, peça um Ripasso."},
+  {c:"Beber",n:"Spritz veneziano",d:"O Vêneto é a terra do spritz. Em Verona, peça com Aperol ou Select e beba de pé na Piazza delle Erbe."},
+  {c:"Curiosidade",n:"Cartas para Julieta",d:"O Club di Giulietta, formado por voluntárias, responde milhares de cartas de amor enviadas do mundo todo para a \"Julieta, Verona\"."},
+  {c:"Curiosidade",n:"A estátua de Julieta",d:"Tocar o seio direito da estátua daria sorte no amor. O desgaste foi tanto que a original foi trocada por uma réplica em 2014."}
+ ],
+ roma:[
+  {c:"Comer",n:"As 4 massas romanas",d:"Carbonara (ovo, guanciale e pecorino; nunca creme), cacio e pepe, amatriciana e gricia. Façam a rodada completa ao longo da semana."},
+  {c:"Comer",n:"Carciofi alla giudia",d:"Alcachofra frita inteira, crocante como uma flor. Vem da cozinha do Gueto Judaico e o inverno é a estação dela."},
+  {c:"Comer",n:"Supplì",d:"Bolinho de arroz com molho e mussarela. O apelido \"al telefono\" vem do fio de queijo que estica ao morder."},
+  {c:"Comer",n:"Maritozzo con la panna",d:"Brioche recheado de chantilly, o café da manhã de padaria romana. Peça com cappuccino, em pé."},
+  {c:"Comer",n:"Pangiallo romano",d:"O doce de Natal de Roma: frutas secas, mel e nozes, dourado como \"o sol de inverno\"."},
+  {c:"Beber",n:"Café no balcão",d:"Em pé é mais barato do que sentado à mesa. Cappuccino só de manhã: depois do almoço, romano pede espresso."},
+  {c:"Fazer",n:"Moeda na Fontana di Trevi",d:"De costas, com a mão direita jogando por cima do ombro esquerdo, para garantir a volta a Roma. As moedas são doadas à Caritas."},
+  {c:"Curiosidade",n:"Os \"nasoni\"",d:"Bebedouros de ferro com água potável gelada e grátis espalhados pela cidade. Tape o bico com o dedo e a água sai pelo furinho de cima."},
+  {c:"Curiosidade",n:"O buraco da fechadura do Aventino",d:"Pela fechadura da Ordem de Malta, a cúpula de São Pedro aparece emoldurada no fim de um corredor de árvores."}
+ ]
+};
+
+const CHECKLIST = [
+ {id:"wwonder",t:"Winter Wonderland · Londres",s:"Opcional: reserve o horário de entrada no site oficial"},
+ {id:"eta",t:"ETA do Reino Unido",s:"Obrigatório para brasileiros. Peça pelo app UK ETA."},
+ {id:"louvre",t:"Louvre · quarta 02/12, 9h",s:"Horário marcado no site oficial (€32 fora da UE)"},
+ {id:"eiffel",t:"Torre Eiffel · topo",s:"Site oficial. Saem 60 dias antes."},
+ {id:"stechapelle",t:"Sainte-Chapelle + horário na Notre-Dame",s:"Notre-Dame é gratuita, mas tem reserva de horário"},
+ {id:"skygarden",t:"Sky Garden · Londres",s:"Gratuito. As vagas abrem por semana."},
+ {id:"musical",t:"Musical no West End · 03/12",s:"Les Mis, Fantasma da Ópera ou Rei Leão"},
+ {id:"jungfrau",t:"Jungfraujoch",s:"Compre perto da data, olhando a previsão do tempo"},
+ {id:"amarone",t:"Vinícola no Valpolicella · 15/12",s:"Opcional. Agende; no inverno é só com hora marcada."},
+ {id:"coliseu",t:"Coliseu · quinta 17/12",s:"Já planejado. Compre para 9h."},
+ {id:"vaticano",t:"Museus Vaticanos · sexta 18/12",s:"Site oficial museivaticani.va. Primeiro horário."},
+ {id:"borghese",t:"Galleria Borghese · sábado 19/12",s:"Reserva obrigatória"},
+ {id:"pantheon",t:"Pantheon · €7",s:"Só no site oficial"},
+ {id:"parisres",t:"Paris · reservas por telefone HOJE",s:"Parcelles +33 1 43 37 91 64 (seg) · Paul Bert e L'Ami Jean (qua) · La Poule au Pot (almoço qua) · Café des Ministères (lista de espera)"},
+ {id:"jantares",t:"Jantares-chave",s:"Benoit, L'Ami Jean, Rules, St. JOHN, Armando, Roscioli, Checchino"},
+ {id:"ztl",t:"Hotéis em Verona e Roma: ZTL",s:"Pergunte se o hotel cadastra a placa do carro ou indica garagem"}
+];
+
+/* ---------- storage ---------- */
+const store = {
+  get(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let favs = store.get("eu26_favs",{});
+let done = store.get("eu26_done",{});
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const maps = (n,c) => "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+" "+c);
+const fork = (n,c) => "https://www.google.com/search?q="+encodeURIComponent("TheFork "+n+" "+c);
+const priceHTML = p => `<span class="price">${"€".repeat(p)}<span class="off">${"€".repeat(5-p)}</span></span> <span style="font-size:12px;color:var(--muted)">${PRICE[p]} p/ pessoa</span>`;
+
+/* ---------- nav ---------- */
+const nav = document.getElementById("routeNav");
+nav.innerHTML = `<button class="rbtn" data-go="overview"><span class="fl">🗺️</span><span><b>Visão geral</b></span></button>` +
+ CITIES.map(c=>`<button class="rbtn" data-go="${c.id}"><span class="fl">${c.flag}</span><span><b>${c.name}</b> <small>${c.dates.replace(" → ","–")}</small></span></button>`).join("");
+nav.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b) location.hash=b.dataset.go;});
+
+/* ---------- overview ---------- */
+function renderOverview(){
+  const el=document.getElementById("overview");
+  el.innerHTML = `
+  <div class="legend"><span>Escala de preço (por pessoa, sem vinho):</span>
+   ${[1,2,3,4,5].map(p=>`<span><span class="pill">${"€".repeat(p)}</span> ${PRICE[p]}</span>`).join("")}</div>
+  <div class="timeline">
+   ${CITIES.map(c=>`<div class="tcard" data-go="${c.id}"><div class="bar" style="background:${c.bar}"></div>
+     <div class="d">${c.flag} ${c.dates} · ${c.nights} ${c.nights>1?"noites":"noite"}</div>
+     <h3>${c.name}</h3>
+     <div class="row">${c.food.length?`<span class="tag">${c.food.length} restaurantes</span>`:""}<span class="tag blue">${c.weather}</span></div>
+     <div class="tr">${esc(c.transport)}</div></div>`).join("")}
+  </div>
+  <div class="panel">
+   <h2>Reservar antes de embarcar</h2>
+   <p class="hint">Marque conforme for comprando. Fica salvo neste navegador.</p>
+   <div class="checklist">${CHECKLIST.map(i=>`<label class="chk ${done[i.id]?"done":""}"><input type="checkbox" data-chk="${i.id}" ${done[i.id]?"checked":""}><div><div class="t">${esc(i.t)}</div><div class="s">${esc(i.s)}</div></div></label>`).join("")}</div>
+  </div>
+  <div class="panel">
+   <h2>Dezembro muda o roteiro</h2>
+   <p class="hint">O que pesa na viagem inteira</p>
+   <div class="alerts" style="margin:0">
+    <div class="alert">🌅 <b>Dias curtos</b>: escurece entre 15h50 (Londres) e 16h55 (Paris). Faça mirantes e passeios ao ar livre de manhã e deixe museus, mercados de Natal e iluminação para o fim da tarde.</div>
+    <div class="alert green">🎄 <b>Mercados de Natal</b> em quase todas as paradas: Bruxelas (Winter Wonders), Colônia (7 mercados), Frankfurt (Römerberg), Berna (parada a caminho de Interlaken), Verona (Piazza Bra) e Roma (Piazza Navona). Veja a aba 🎄 de cada cidade.</div>
+    <div class="alert red">🚗 <b>Itália de carro</b>: ZTL em Verona e Roma gera multa automática por câmera. Devolva o carro ao chegar a Roma.</div>
+    <div class="alert">🍽️ <b>Reservas</b>: dezembro é temporada de jantares de empresa na Europa. Reserve no TheFork os jantares do roteiro com 2 a 3 semanas de antecedência.</div>
+   </div>
+  </div>`;
+  el.querySelectorAll("[data-go]").forEach(t=>t.addEventListener("click",()=>location.hash=t.dataset.go));
+  el.querySelectorAll("[data-chk]").forEach(cb=>cb.addEventListener("change",()=>{done[cb.dataset.chk]=cb.checked;store.set("eu26_done",done);cb.closest(".chk").classList.toggle("done",cb.checked);}));
+}
+
+/* ---------- city ---------- */
+const state = {}; // per city: tab, meal, price, fav
+function renderCity(c){
+  const s = state[c.id] || (state[c.id]={tab:"roteiro",meal:"todos",price:0,fav:false});
+  let el=document.getElementById("c-"+c.id);
+  if(!el){el=document.createElement("section");el.id="c-"+c.id;el.className="city";document.getElementById("cities").appendChild(el);}
+  const tabs=[["roteiro","🗓️ Roteiro"],["natal","🎄 Mercados de Natal"],["comer","🍽️ Restaurantes"],["noite","🌃 Rooftops & noite"],["visitar","📍 O que visitar"],["imperdivel","⭐ Não pode faltar"]];
+  el.innerHTML = `
+   <div class="hero" style="background:${c.color}">
+     <div class="eyebrow" style="color:rgba(255,255,255,.75)">${c.flag} ${c.country}</div>
+     <h2>${c.name}</h2>
+     <div class="lead">${esc(c.lead)}</div>
+     <div class="meta"><span class="chip">📅 ${c.dates}</span><span class="chip">🌙 ${c.nights} ${c.nights>1?"noites":"noite"}</span><span class="chip">🌡️ ${c.weather}</span><span class="chip">🌅 pôr do sol ${c.sunset}</span><span class="chip">🚆 ${esc(c.transport)}</span></div>
+   </div>
+   <div class="alerts">${c.alerts.map(a=>`<div class="alert ${a.c}">${a.t}</div>`).join("")}</div>
+   <div class="subtabs">${tabs.map(([k,l])=>`<button class="st ${s.tab===k?"on":""}" data-tab="${k}">${l}</button>`).join("")}</div>
+   <div class="pane ${s.tab==="roteiro"?"on":""}" data-pane="roteiro">${daysHTML(c)}</div>
+   <div class="pane ${s.tab==="comer"?"on":""}" data-pane="comer">${foodHTML(c,s)}</div>
+   <div class="pane ${s.tab==="noite"?"on":""}" data-pane="noite">${nightHTML(c)}</div>
+   <div class="pane ${s.tab==="visitar"?"on":""}" data-pane="visitar">${visitHTML(c)}</div>
+   <div class="pane ${s.tab==="natal"?"on":""}" data-pane="natal">${marketsHTML(c)}</div>
+   <div class="pane ${s.tab==="imperdivel"?"on":""}" data-pane="imperdivel">${mustsHTML(c)}</div>`;
+  el.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{s.tab=b.dataset.tab;renderCity(c);}));
+  el.querySelectorAll("[data-meal]").forEach(b=>b.addEventListener("click",()=>{s.meal=b.dataset.meal;renderCity(c);}));
+  el.querySelectorAll("[data-price]").forEach(b=>b.addEventListener("click",()=>{const v=+b.dataset.price;s.price=s.price===v?0:v;renderCity(c);}));
+  el.querySelectorAll("[data-favonly]").forEach(b=>b.addEventListener("click",()=>{s.fav=!s.fav;renderCity(c);}));
+  el.querySelectorAll("[data-fav]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.fav;favs[k]=!favs[k];store.set("eu26_favs",favs);renderCity(c);}));
+  return el;
+}
+function daysHTML(c){
+  return `<div class="days">${c.days.map(d=>`<div class="day">
+   <div class="dayh"><div class="date"><div class="n">${d.d}</div><div class="w">${d.w}</div></div><div><h4>${esc(d.t)}</h4>${d.n?`<div class="note">${esc(d.n)}</div>`:""}</div></div>
+   <div class="slots">
+    <div class="slot"><div class="lbl">Manhã</div><p>${esc(d.m)}</p></div>
+    <div class="slot"><div class="lbl">Tarde</div><p>${esc(d.a)}</p></div>
+    <div class="slot"><div class="lbl">Noite</div><p>${esc(d.e)}</p></div>
+   </div></div>`).join("")}</div>`;
+}
+function foodHTML(c,s){
+  let list=c.food.filter(f=>(s.meal==="todos"||f.m.includes(s.meal))&&(!s.price||f.p===s.price)&&(!s.fav||favs[c.id+"|"+f.n]));
+  return `<div class="filters">
+    ${["todos",...(c.food.some(f=>f.m.includes("café"))?["café"]:[]),"almoço","jantar"].map(m=>`<button class="fbtn ${s.meal===m?"on":""}" data-meal="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join("")}
+    <span class="sep"></span>
+    ${[1,2,3,4,5].map(p=>`<button class="fbtn ${s.price===p?"on":""}" data-price="${p}" title="${PRICE[p]}">${"€".repeat(p)}</button>`).join("")}
+    <span class="sep"></span>
+    <button class="fbtn ${s.fav?"on":""}" data-favonly>♥ Favoritos</button>
+  </div>
+  <div class="grid">${list.length?list.map(f=>{const k=c.id+"|"+f.n;return `<div class="card">
+    <button class="fav ${favs[k]?"on":""}" data-fav="${esc(k)}" title="Favoritar">♥</button>
+    <h5>${esc(f.n)}</h5>
+    <div class="type">${esc(f.t)} · <span style="color:var(--muted)">${esc(f.a)}</span></div>
+    <div class="row">${priceHTML(f.p)}</div>
+    <div class="row">${f.m.map(m=>`<span class="tag ${m==="jantar"?"blue":"green"}">${m}</span>`).join("")}</div>
+    <div class="hours">🕐 ${esc(f.h)}</div>
+    <p class="why">${esc(f.w)}</p>
+    <p class="order"><b>Peça:</b> ${esc(f.o)}</p>
+    <div class="links"><a class="lk" href="${fork(f.n,c.name)}" target="_blank" rel="noopener">TheFork ↗</a><a class="lk" href="${maps(f.n,c.name)}" target="_blank" rel="noopener">Maps ↗</a></div>
+  </div>`}).join(""):`<div class="empty">Nenhum restaurante com esse filtro.</div>`}</div>`;
+}
+function nightHTML(c){
+  return `<div class="vis">${c.night.map(n=>`<div class="vcard">
+   <div class="prio p2">${esc(n.t)}</div><h5>${esc(n.n)}</h5><p>${esc(n.w)}</p>
+   <div class="hours" style="margin-top:4px">🕐 ${esc(n.h)}</div>
+   <div class="links"><a class="lk" href="${maps(n.n,c.name)}" target="_blank" rel="noopener">Maps ↗</a></div></div>`).join("")}</div>`;
+}
+function visitHTML(c){
+  const L={1:"Imperdível",2:"Vale muito",3:"Se der tempo"};
+  return `<div class="vis">${c.visit.map(v=>`<div class="vcard">
+   <div class="prio p${v.p}">${L[v.p]}</div><h5>${esc(v.n)}</h5><p>${esc(v.d)}</p>
+   <div class="links"><a class="lk" href="${maps(v.n,c.name)}" target="_blank" rel="noopener">Maps ↗</a></div></div>`).join("")}</div>`;
+}
+
+function marketsHTML(c){
+  const M=MARKETS[c.id]; if(!M) return "";
+  return `<div class="xmas-note">🎄 ${esc(M.note)}</div>
+  <div class="mk-list">${M.list.map((m,i)=>`<div class="mk">
+    <div class="mk-num">${i+1}</div>
+    <div class="mk-body">
+      <h5>${esc(m.n)}</h5>
+      <div class="mk-meta"><span>📍 ${esc(m.addr)}</span><span>📅 ${esc(m.dates)}</span><span>🕐 ${esc(m.hours)}</span></div>
+      <div class="mk-fit">🗓️ <b>No roteiro de vocês:</b> ${esc(m.fit)}</div>
+      <div class="mk-cols">
+        <div><div class="lbl">O que fazer</div><p>${esc(m.what)}</p></div>
+        <div><div class="lbl">O que provar</div><p>${esc(m.eat)}</p></div>
+      </div>
+      <div class="links"><a class="lk" href="${maps(m.addr.split("·")[0],"")}" target="_blank" rel="noopener">Abrir no Maps ↗</a></div>
+    </div></div>`).join("")}</div>`;
+}
+function mustsHTML(c){
+  const L=MUSTS[c.id]||[]; const ic={"Comer":"🍴","Beber":"🍷","Fazer":"✨","Curiosidade":"💡"};
+  const cats=["Comer","Beber","Fazer","Curiosidade"].filter(k=>L.some(x=>x.c===k));
+  return cats.map(k=>`<div class="must-group"><h3 class="must-h">${ic[k]} ${k==="Curiosidade"?"Curiosidades":k}</h3>
+   <div class="vis">${L.filter(x=>x.c===k).map(x=>`<div class="vcard must ${k.toLowerCase()}"><h5>${esc(x.n)}</h5><p>${esc(x.d)}</p></div>`).join("")}</div></div>`).join("");
+}
+
+/* ---------- routing ---------- */
+function route(){
+  const id=(location.hash||"#overview").slice(1);
+  const valid=id==="overview"||CITIES.some(c=>c.id===id);
+  const cur=valid?id:"overview";
+  document.querySelectorAll(".city").forEach(x=>x.classList.remove("on"));
+  if(cur==="overview"){renderOverview();document.getElementById("overview").classList.add("on");}
+  else{renderCity(CITIES.find(c=>c.id===cur)).classList.add("on");}
+  nav.querySelectorAll(".rbtn").forEach(b=>b.classList.toggle("on",b.dataset.go===cur));
+  const act=nav.querySelector(".rbtn.on"); if(act) act.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+window.addEventListener("hashchange",route);
+
+/* countdown */
+(function(){const t=new Date("2026-11-30T00:00:00-03:00"),n=new Date();const d=Math.ceil((t-n)/864e5);
+ document.getElementById("countdown").textContent=d>0?d+" dias":(d>-23?"Em viagem ✈️":"Concluída");})();
+
+route();
+</script>
+</body>
+</html>
